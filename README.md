@@ -4,7 +4,7 @@ Lesson-style docs like other languages: [English](docs/en/) · [မြန်မ�
 
 Install → Hello → Variables → Functions → Types → Control → Modules → Classes → Errors → Testing → Packages → CLI → Spec
 
-**Zepa v2.13.0** (latest) — [release](https://github.com/hidecard/zepa/releases/tag/v2.13.0) · v2.12.0 was the first Zepa-named release · [announcement](https://github.com/hidecard/zepa/discussions/36) · [Zepa Studio (Playground)](https://zepalang-dev.github.io/zepa-studio/) (browser Playground runs the real Zepa evaluator compiled to WebAssembly — WASM compiler, subset fallback if WASM fails to load) (18 examples, 9 registry packages) — embed mode `?embed=1`
+**Zepa v2.13.0** (latest) — [release](https://github.com/hidecard/zepa/releases/tag/v2.13.0) · v2.12.0 was the first Zepa-named release · [announcement](https://github.com/hidecard/zepa/discussions/36) · [Zepa Studio (Playground)](https://zepalang-dev.github.io/zepa-studio/) (browser Playground runs the real Zepa evaluator compiled to WebAssembly — WASM compiler, subset fallback if WASM fails to load) (18 examples, 19 registry packages, install with `zepa add`) — embed mode `?embed=1`
 
 Samples: https://github.com/ZepaLang-Dev/zepa-samples · Packages: https://github.com/ZepaLang-Dev/zepa-packages
 
