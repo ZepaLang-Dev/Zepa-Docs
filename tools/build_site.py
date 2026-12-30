@@ -13,14 +13,14 @@ SITE = ROOT / "site"
 PAGES = [
 ("quick-start","Get started","စတင်ရန်","Quick start","အမြန်စတင်ရန်","""
 <p class="lead">From zero to a working blog dispatch in three steps. Zepa Web is Shape / Action / Screen — declare data once, expose surfaces explicitly.</p>
-<div class="step"><div class="num">1</div><div><strong>Install Zepa</strong> — download the v2.13.0 release for your platform, put <code>zepa</code> on your PATH, and verify:</div></div>
+<div class="step"><div class="num">1</div><div><strong>Install Zepa</strong> — download the v2.14.0 release for your platform, put <code>zepa</code> on your PATH, and verify:</div></div>
 <pre>zepa --version
-# zepa 2.13.0 (native)</pre>
+# zepa 2.14.0 (native)</pre>
 <div class="step"><div class="num">2</div><div><strong>Add the web package</strong> from the official registry:</div></div>
 <pre>zepa add web
 zepa info web</pre>
 <div class="step"><div class="num">3</div><div><strong>Run the blog starter</strong> from the <a href="https://github.com/ZepaLang-Dev/zepa-web">framework repo</a>. The dispatch demo answers <code>GET /</code> with 200 and serves API JSON through the test client — no server needed to learn the flow.</div></div>
-<div class="callout warn"><strong>Honest status:</strong> the <code>http_serve</code> builtin is still pending, so today you run dispatch + test client, not a live HTTP server. Everything on these pages is marked where it depends on that builtin.</div>
+<div class="callout warn"><strong>Honest status:</strong> the <code>http_serve</code> builtin is on master for v2.15 and is not in v2.14, so on v2.14 you run dispatch + test client, not a live HTTP server. Web 0.2.0 is live (registry 79). Everything on these pages is marked where it depends on that builtin.</div>
 <h2>What you will learn</h2><ul>
 <li><a href="core-idea.html">Core idea</a> — one declaration, explicit surfaces, per-field control</li>
 <li><a href="shape.html">Shape</a>, <a href="action.html">Action</a>, <a href="screen.html">Screen</a> — the three building blocks</li>
@@ -28,9 +28,9 @@ zepa info web</pre>
 <li><a href="frontend.html">React / Vue / Vite</a> — SPA frontend on a Zepa backend</li></ul>
 ""","""
 <p class="lead">သုညကနေ blog dispatch အလုပ်လုပ်တဲ့အထိ အဆင့် ၃ ဆင့်ပဲ။ Zepa Web က Shape / Action / Screen — data ကို တစ်ခါပဲ ကြေညာ၊ surface တွေကို အတိအလင်း ဖွင့်ပြ။</p>
-<div class="step"><div class="num">1</div><div><strong>Zepa install လုပ်ပါ</strong> — v2.13.0 release ကို download လုပ်၊ <code>zepa</code> ကို PATH ထဲထည့်၊ စစ်ပါ:</div></div>
+<div class="step"><div class="num">1</div><div><strong>Zepa install လုပ်ပါ</strong> — v2.14.0 release ကို download လုပ်၊ <code>zepa</code> ကို PATH ထဲထည့်၊ စစ်ပါ:</div></div>
 <pre>zepa --version
-# zepa 2.13.0 (native)</pre>
+# zepa 2.14.0 (native)</pre>
 <div class="step"><div class="num">2</div><div><strong>Web package ထည့်ပါ</strong> official registry ကနေ:</div></div>
 <pre>zepa add web
 zepa info web</pre>
@@ -45,7 +45,7 @@ zepa info web</pre>
 ("install","Get started","စတင်ရန်","Install","Install လုပ်ရန်","""
 <p class="lead">Zepa Web ships as the official <code>web</code> package in the Zepa registry, and as its own framework repo.</p>
 <h2>Registry package</h2>
-<pre>zepa add web        # registry web 0.1.0 (live)
+<pre>zepa add web        # registry web 0.2.0 (live; registry 79)
 zepa search web     # find packages
 zepa info web       # version, checksum, permissions</pre>
 <p>Packages are checksum-verified from the <a href="https://zepalang-dev.github.io/zepa-packages/index.json">official registry (79 packages)</a>. Index signing is pending — verification is checksum-only for now, and the CLI says so instead of pretending otherwise.</p>
@@ -53,14 +53,14 @@ zepa info web       # version, checksum, permissions</pre>
 <p>The framework source, starter, tests and design docs live at <a href="https://github.com/ZepaLang-Dev/zepa-web">ZepaLang-Dev/zepa-web</a> (MIT). The repo tag is the source of truth; the registry package is published from the repo by script, so the two never drift by hand-copying.</p>
 <h2>Versions</h2>
 <table><tr><th>Thing</th><th>Version</th><th>State</th></tr>
-<tr><td>Zepa language</td><td>v2.13.0</td><td>Released, Linux/Windows/macOS assets</td></tr>
-<tr><td>Registry <code>web</code> package</td><td>0.1.0</td><td>Live; 0.2.0 re-pack (v2.1–v2.3 + SPA) pending</td></tr>
-<tr><td>Design</td><td>v2.3 freeze</td><td>No new surfaces until http_serve + argon2id + blog MVP</td></tr></table>
-<div class="callout">Scaffold pins only live versions. Until 0.2.0 is published, generated projects pin <code>web = "0.1.0"</code>.</div>
+<tr><td>Zepa language</td><td>v2.14.0</td><td>Released, Linux/Windows/macOS assets</td></tr>
+<tr><td>Registry <code>web</code> package</td><td>0.2.0</td><td>Live (registry 79)</td></tr>
+<tr><td>Design</td><td>v2.3 freeze</td><td>No new surfaces until http_serve (on master for v2.15, not in v2.14) + argon2id + blog MVP</td></tr></table>
+<div class="callout">Scaffold pins only live versions. Generated projects pin <code>web = "0.2.0"</code> (registry 79).</div>
 ""","""
 <p class="lead">Zepa Web က official <code>web</code> package အဖြစ် registry မှာရော၊ သီးသန့် framework repo အဖြစ်ပါ ရှိတယ်။</p>
 <h2>Registry package</h2>
-<pre>zepa add web        # registry web 0.1.0 (live)
+<pre>zepa add web        # registry web 0.2.0 (live; registry 79)
 zepa search web     # package ရှာ
 zepa info web       # version, checksum, permission</pre>
 <p>Package တွေကို <a href="https://zepalang-dev.github.io/zepa-packages/index.json">official registry (79 packages)</a> ကနေ checksum စစ်ပြီး ယူတယ်။ Index signing ကျန်သေးလို့ checksum-only ပဲ — CLI က အဲဒါကို ဖုံးမထားဘဲ အတိအလင်း ပြောတယ်။</p>
@@ -68,10 +68,10 @@ zepa info web       # version, checksum, permission</pre>
 <p>Framework source, starter, test, design doc တွေက <a href="https://github.com/ZepaLang-Dev/zepa-web">ZepaLang-Dev/zepa-web</a> (MIT) မှာ။ Repo tag က source of truth၊ registry package ကို script နဲ့ repo ကနေ publish လုပ်လို့ လက်နဲ့ copy လုပ်ပြီး ကွဲလွဲတာ မရှိဘူး။</p>
 <h2>Version တွေ</h2>
 <table><tr><th>အရာ</th><th>Version</th><th>အခြေအနေ</th></tr>
-<tr><td>Zepa language</td><td>v2.13.0</td><td>Released၊ Linux/Windows/macOS asset</td></tr>
-<tr><td>Registry <code>web</code> package</td><td>0.1.0</td><td>Live; 0.2.0 re-pack (v2.1–v2.3 + SPA) ကျန်</td></tr>
+<tr><td>Zepa language</td><td>v2.14.0</td><td>Released၊ Linux/Windows/macOS asset</td></tr>
+<tr><td>Registry <code>web</code> package</td><td>0.2.0</td><td>Live (registry 79)</td></tr>
 <tr><td>Design</td><td>v2.3 freeze</td><td>http_serve + argon2id + blog MVP မပြီးမချင်း surface အသစ် မထည့်</td></tr></table>
-<div class="callout">Scaffold က live version ပဲ pin လုပ်တယ်။ 0.2.0 မထွက်မချင်း project တွေက <code>web = "0.1.0"</code> ပဲ pin ထားတယ်။</div>
+<div class="callout">Scaffold က live version ပဲ pin လုပ်တယ်။ project တွေက <code>web = "0.2.0"</code> pin ထားတယ် (registry 79)။</div>
 """),
 ("first-app","Get started","စတင်ရန်","Your first app","ပထမဆုံး app","""
 <p class="lead">One feature folder, one entry file, no magic discovery. Start small; split only when it hurts.</p>
@@ -369,7 +369,7 @@ route POST "/api/v1/posts/:id:int/publish" -&gt; publish_api  guard [token]
 ("forms-admin","Learn","လေ့လာရန်","Forms & admin","Form နဲ့ admin","""
 <p class="lead"><code>expose: form</code> generates validation and fields. <code>expose: admin</code> generates a login-guarded admin. Neither invents routes you did not ask for.</p>
 <h2>Forms</h2>
-<p>In 0.1.0, <code>expose: form</code> means generated validation + field generation only — no auto form routes. You write the action, validate with the Shape, and re-render with errors and old input:</p>
+<p>In 0.2.0, <code>expose: form</code> means generated validation + field generation only — no auto form routes. You write the action, validate with the Shape, and re-render with errors and old input:</p>
 <pre>route GET  "/post/new" -&gt; new_post    guard [login]
 route POST "/post"     -&gt; create_post guard [login, csrf]
 # create_post: validate(shape, data) -> errors ? re-render : save + redirect</pre>
@@ -378,12 +378,12 @@ route POST "/post"     -&gt; create_post guard [login, csrf]
 <ul><li>List table + form fields generated from the Shape, output escaped</li>
 <li>Drafts visible in admin (login-guarded) even though the public API hides them</li>
 <li><code>admin_search</code> fields, bounded pagination (20 default / 100 max) with totals</li>
-<li>Auto admin polish (filters, ordering) is a 0.2 item — basic admin first, honestly labelled</li></ul>
+<li>Auto admin polish (filters, ordering) is a later item — basic admin first, honestly labelled</li></ul>
 <div class="callout">Admin is generated from the same declaration as everything else. There is no second admin model to keep in sync.</div>
 ""","""
 <p class="lead"><code>expose: form</code> က validation နဲ့ field generate လုပ်တယ်။ <code>expose: admin</code> က login-guarded admin generate လုပ်တယ်။ နှစ်ခုလုံး မတောင်းတဲ့ route ကို မထွင်ဘူး။</p>
 <h2>Form</h2>
-<p>0.1.0 မှာ <code>expose: form</code> ဆိုတာ generated validation + field generation ပဲ — auto form route မဟုတ်ဘူး။ Action ကိုယ်တိုင်ရေး၊ Shape နဲ့ validate လုပ်၊ error နဲ့ old input နဲ့ ပြန် render:</p>
+<p>0.2.0 မှာ <code>expose: form</code> ဆိုတာ generated validation + field generation ပဲ — auto form route မဟုတ်ဘူး။ Action ကိုယ်တိုင်ရေး၊ Shape နဲ့ validate လုပ်၊ error နဲ့ old input နဲ့ ပြန် render:</p>
 <pre>route GET  "/post/new" -&gt; new_post    guard [login]
 route POST "/post"     -&gt; create_post guard [login, csrf]
 # create_post: validate(shape, data) -> errors ? re-render : save + redirect</pre>
@@ -392,7 +392,7 @@ route POST "/post"     -&gt; create_post guard [login, csrf]
 <ul><li>List table + form field က Shape က generate၊ output escaped</li>
 <li>Public API က ဖျောက်ထားတဲ့ draft ကို admin (login-guarded) မှာ မြင်ရ</li>
 <li><code>admin_search</code> field၊ bounded pagination (20 default / 100 max) total နဲ့</li>
-<li>Admin polish (filter, ordering) က 0.2 အရာ — basic admin အရင်၊ honest label နဲ့</li></ul>
+<li>Admin polish (filter, ordering) က နောက်ပိုင်းအရာ — basic admin အရင်၊ honest label နဲ့</li></ul>
 <div class="callout">Admin က ကျန်တာတွေလိုပဲ ကြေညာချက်တစ်ခုတည်းက generate လုပ်တယ်။ Sync ထားရမယ့် ဒုတိယ admin model မရှိဘူး။</div>
 """),
 ("database","Learn","လေ့လာရန်","Database & ORM","Database နဲ့ ORM","""
@@ -539,7 +539,7 @@ POST   /api/v1/posts/:id:int/publish   # custom action [token]</pre>
 <p class="lead">Six commands cover the whole flow: new → dev → check → routes → test → ship.</p>
 <table><tr><th>Command</th><th>Does</th><th>State</th></tr>
 <tr><td><code>zepa web new</code></td><td>Scaffold a project (blog slice)</td><td>Starter ready</td></tr>
-<tr><td><code>zepa web dev</code></td><td>Dev server, hot reload, request log</td><td>Needs http_serve</td></tr>
+<tr><td><code>zepa web dev</code></td><td>Dev server, hot reload, request log</td><td>Needs http_serve (on master for v2.15, not in v2.14)</td></tr>
 <tr><td><code>zepa web check</code></td><td>Route/shape/screen conflicts, guard and raw-html rules</td><td>Core ready</td></tr>
 <tr><td><code>zepa web routes</code></td><td>Resolved route table (manual, then auto)</td><td>Core ready</td></tr>
 <tr><td><code>zepa web test</code></td><td>Test client — full dispatch without a server</td><td>Core ready</td></tr>
@@ -554,7 +554,7 @@ POST   /api/v1/posts/:id:int/publish   # custom action [token]</pre>
 <p class="lead">Command ၆ ခုက flow အကုန် ကာမိတယ်: new → dev → check → routes → test → ship။</p>
 <table><tr><th>Command</th><th>လုပ်တာ</th><th>အခြေအနေ</th></tr>
 <tr><td><code>zepa web new</code></td><td>Project scaffold (blog slice)</td><td>Starter ready</td></tr>
-<tr><td><code>zepa web dev</code></td><td>Dev server၊ hot reload၊ request log</td><td>http_serve လို</td></tr>
+<tr><td><code>zepa web dev</code></td><td>Dev server၊ hot reload၊ request log</td><td>http_serve လို (master မှာ v2.15 အတွက်၊ v2.14 မှာ မပါ)</td></tr>
 <tr><td><code>zepa web check</code></td><td>Route/shape/screen conflict၊ guard နဲ့ raw-html စည်းကမ်း</td><td>Core ready</td></tr>
 <tr><td><code>zepa web routes</code></td><td>Resolved route table (manual၊ ပြီးမှ auto)</td><td>Core ready</td></tr>
 <tr><td><code>zepa web test</code></td><td>Test client — server မလိုဘဲ dispatch အပြည့်</td><td>Core ready</td></tr>
@@ -571,13 +571,13 @@ POST   /api/v1/posts/:id:int/publish   # custom action [token]</pre>
 <h2>Phases</h2>
 <table><tr><th>Phase</th><th>Scope</th></tr>
 <tr><td><strong>0.1.0 MVP</strong></td><td>http_serve minimal + static, SQLite, Shape/Action/Screen blog end-to-end, session + CSRF, argon2id, safe-add migrations, new/dev/check/test, single binary</td></tr>
-<tr><td><strong>0.2</strong></td><td>Auto API polish, admin basic+, Vite dev/HMR, Inertia adapter verified</td></tr>
+<tr><td><strong>0.2.0 (live)</strong></td><td>Auto API polish, admin basic+, Vite dev/HMR, Inertia adapter verified</td></tr>
 <tr><td><strong>0.3</strong></td><td>Postgres driver (after tcp), admin filter/order/pagination, migration rename/review, legacy <code>{{key}}</code> removal</td></tr></table>
 <h2>Pending today</h2>
 <ul>
-<li><code>http_serve</code> builtin — dispatch + static-decision core is test-passed, runnable server is not here yet</li>
+<li><code>http_serve</code> builtin — on master for v2.15, not in v2.14; dispatch + static-decision core is test-passed, runnable server is not here yet</li>
 <li>argon2id/bcrypt builtin — ship gate blocks SHA-256 until then</li>
-<li>Registry <code>web</code> 0.2.0 re-pack; index signing (checksum-only today)</li>
+<li>Registry <code>web</code> 0.2.0 live (registry 79); index signing (checksum-only today)</li>
 <li>Inertia adapter npm verification; SSR</li>
 <li>Postgres/MySQL/MongoDB/Redis network drivers (tcp builtin)</li>
 <li>Session-id CSPRNG builtin</li></ul>
@@ -594,11 +594,11 @@ POST   /api/v1/posts/:id:int/publish   # custom action [token]</pre>
 <h2>Phase တွေ</h2>
 <table><tr><th>Phase</th><th>Scope</th></tr>
 <tr><td><strong>0.1.0 MVP</strong></td><td>http_serve minimal + static၊ SQLite၊ Shape/Action/Screen blog အစဆုံး၊ session + CSRF၊ argon2id၊ safe-add migration၊ new/dev/check/test၊ single binary</td></tr>
-<tr><td><strong>0.2</strong></td><td>Auto API polish၊ admin basic+၊ Vite dev/HMR၊ Inertia adapter verified</td></tr>
+<tr><td><strong>0.2.0 (live)</strong></td><td>Auto API polish၊ admin basic+၊ Vite dev/HMR၊ Inertia adapter verified</td></tr>
 <tr><td><strong>0.3</strong></td><td>Postgres driver (tcp နောက်)၊ admin filter/order/pagination၊ migration rename/review၊ legacy <code>{{key}}</code> ဖျက်</td></tr></table>
 <h2>အခု ကျန်တာ</h2>
 <ul>
-<li><code>http_serve</code> builtin — dispatch + static-decision core test-pass၊ runnable server မရောက်သေး</li>
+<li><code>http_serve</code> builtin — on master for v2.15, not in v2.14; dispatch + static-decision core test-pass၊ runnable server မရောက်သေး</li>
 <li>argon2id/bcrypt builtin — အဲဒီအထိ ship gate က SHA-256 ကို ပိတ်ထား</li>
 <li>Registry <code>web</code> 0.2.0 re-pack; index signing (အခု checksum-only)</li>
 <li>Inertia adapter npm verification; SSR</li>
