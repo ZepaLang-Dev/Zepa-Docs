@@ -1,0 +1,209 @@
+diff --git a/docs/SDKS_EN.md b/docs/SDKS_EN.md
+index 6b66b3d..0a2b7a4 100644
+--- a/docs/SDKS_EN.md
++++ b/docs/SDKS_EN.md
+@@ -1,18 +1,17 @@
+-# Zepa SDKs — repo v0.3.0, published v0.2.0
++# Zepa SDKs — v0.3.0 published
+ 
+ Install Zepa v2.14.0 first (Latest; Linux + Windows binaries,
+ macOS pending): https://github.com/hidecard/zepa/releases/tag/v2.14.0
+ SDKs wrap the `zepa` CLI; they do not bundle the binary.
+ 
+-The SDK repos are at version **0.3.0**; the published
+-registries still serve **0.2.0**:
++All four SDKs are published at **0.3.0** (2026-12-31):
+ 
+ | Language | Install | Published |
+ | --- | --- | --- |
+-| JavaScript / TypeScript | `npm install @zepalang/sdk` | 0.2.0 |
+-| Python | `pip install zepa-sdk` | 0.2.0 |
+-| Rust | `cargo add zepa-sdk` | 0.2.0 |
+-| Go | `go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.2.0` | v0.2.0 tag |
++| JavaScript / TypeScript | `npm install @zepalang/sdk` | 0.3.0 |
++| Python | `pip install zepa-sdk` | 0.3.0 |
++| Rust | `cargo add zepa-sdk` | 0.3.0 |
++| Go | `go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.3.0` | v0.3.0 tag |
+ 
+ VS Code extension: **0.3.0** on the Marketplace; repo is at
+ 0.3.1, publish pending.
+diff --git a/docs/SDKS_MM.md b/docs/SDKS_MM.md
+index 6643e08..14ae89f 100644
+--- a/docs/SDKS_MM.md
++++ b/docs/SDKS_MM.md
+@@ -1,19 +1,18 @@
+-# Zepa SDK များ — repo v0.3.0, published v0.2.0
++# Zepa SDK များ — v0.3.0 published
+ 
+ Zepa v2.14.0 အရင် install လုပ်ပါ (Latest; Linux + Windows
+ binary, macOS ကျန်သေး):
+ https://github.com/hidecard/zepa/releases/tag/v2.14.0
+ SDK တွေက `zepa` CLI ကို wrap လုပ်တာပါ; binary မပါပါ။
+ 
+-SDK repo တွေက version **0.3.0** ရောက်နေပြီး published
+-registry တွေမှာတော့ **0.2.0** ပဲ ရှိသေးတယ်:
++SDK လေးခုလုံး **0.3.0** publish ပြီးပြီ (2026-12-31):
+ 
+ | Language | Install | Published |
+ | --- | --- | --- |
+-| JavaScript / TypeScript | `npm install @zepalang/sdk` | 0.2.0 |
+-| Python | `pip install zepa-sdk` | 0.2.0 |
+-| Rust | `cargo add zepa-sdk` | 0.2.0 |
+-| Go | `go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.2.0` | v0.2.0 tag |
++| JavaScript / TypeScript | `npm install @zepalang/sdk` | 0.3.0 |
++| Python | `pip install zepa-sdk` | 0.3.0 |
++| Rust | `cargo add zepa-sdk` | 0.3.0 |
++| Go | `go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.3.0` | v0.3.0 tag |
+ 
+ VS Code extension: Marketplace မှာ **0.3.0**; repo က 0.3.1,
+ publish ကျန်သေးတယ်။
+diff --git a/docs/en/19-agent-basics.md b/docs/en/19-agent-basics.md
+index ba38369..25d1765 100644
+--- a/docs/en/19-agent-basics.md
++++ b/docs/en/19-agent-basics.md
+@@ -10,10 +10,10 @@ An agent is a program that chooses tools, calls them, and checks results. Zepa's
+ 
+ ## Step 2: Install an SDK
+ ```bash
+-npm install @zepalang/sdk@0.2.0
+-pip install zepa-sdk==0.2.0
+-cargo add zepa-sdk@0.2.0
+-go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.2.0
++npm install @zepalang/sdk@0.3.0
++pip install zepa-sdk==0.3.0
++cargo add zepa-sdk@0.3.0
++go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.3.0
+ ```
+ 
+ ## Step 3: First call (JavaScript)
+@@ -23,7 +23,7 @@ const tools = new ToolRegistry({ grants: ["pure:"] });
+ tools.define({ name: "summarize", inputSchema: { text: "string" }, permission: "pure", handler: ({text}) => text.slice(0, 20) });
+ console.log(await tools.call("summarize", { text: "hello agent" }));
+ ```
+-Published SDKs are v0.2.0 (repo version 0.3.0 is not yet published), so the install commands above pin 0.2.0. Check the import path in the SDK README for your version before copying.
++Published SDKs are v0.3.0 (live on npm, PyPI, crates.io and the Go proxy since 2026-12-31), so the install commands above pin 0.3.0. Check the import path in the SDK README for your version before copying.
+ 
+ ## Honest limits
+ The registry is not an OS sandbox. Native `[permissions]` enforcement in zepa.toml is a separate increment. Keep handlers small and grants narrow.
+diff --git a/docs/en/21-sdk-agents.md b/docs/en/21-sdk-agents.md
+index 26494db..4a80897 100644
+--- a/docs/en/21-sdk-agents.md
++++ b/docs/en/21-sdk-agents.md
+@@ -1,6 +1,6 @@
+ # 21. Agent SDKs in Four Languages
+ 
+-Same contract, four SDKs — published **v0.2.0** (repo version 0.3.0, not yet published). Names differ by language convention only.
++Same contract, four SDKs — published **v0.3.0** (live on npm, PyPI, crates.io and the Go proxy). Names differ by language convention only.
+ 
+ | | JavaScript | Python | Rust | Go |
+ |---|---|---|---|---|
+diff --git a/docs/mm/19-agent-basics.md b/docs/mm/19-agent-basics.md
+index b9ef018..6a73de5 100644
+--- a/docs/mm/19-agent-basics.md
++++ b/docs/mm/19-agent-basics.md
+@@ -10,14 +10,14 @@ Agent ဆိုတာ tool ရွေး၊ ခေါ်၊ result စစ်တ
+ 
+ ## အဆင့် ၂ Install
+ ```bash
+-npm install @zepalang/sdk@0.2.0
+-pip install zepa-sdk==0.2.0
+-cargo add zepa-sdk@0.2.0
+-go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.2.0
++npm install @zepalang/sdk@0.3.0
++pip install zepa-sdk==0.3.0
++cargo add zepa-sdk@0.3.0
++go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.3.0
+ ```
+ 
+ ## သတိ
+-Published SDK က v0.2.0 ပါ (repo version 0.3.0 publish မလုပ်ရသေး)၊ ဒါကြောင့် install command တွေမှာ 0.2.0 pin ထားပါတယ်။ Registry က OS sandbox မဟုတ်ပါ။ Grant ကျဉ်းကျဉ်းပဲ ပေးပါ။
++Published SDK က v0.3.0 ပါ (npm, PyPI, crates.io, Go proxy မှာ 2026-12-31 ကတည်းက live)၊ ဒါကြောင့် install command တွေမှာ 0.3.0 pin ထားပါတယ်။ Registry က OS sandbox မဟုတ်ပါ။ Grant ကျဉ်းကျဉ်းပဲ ပေးပါ။
+ 
+ ## လေ့ကျင့်ရန်
+ Pure tool တစ်ခု ထပ်ထည့်ပြီး audit ဖတ်ပါ။
+diff --git a/docs/mm/21-sdk-agents.md b/docs/mm/21-sdk-agents.md
+index 14e00be..5e96717 100644
+--- a/docs/mm/21-sdk-agents.md
++++ b/docs/mm/21-sdk-agents.md
+@@ -1,6 +1,6 @@
+ # 21. Agent SDK များ (JS/Python/Rust/Go)
+ 
+-Contract တူတူပဲ၊ နာမည်ပဲ language အလိုက် ကွာတယ်။ Published v0.2.0 အကုန် live (repo version 0.3.0၊ publish မလုပ်ရသေး)။
++Contract တူတူပဲ၊ နာမည်ပဲ language အလိုက် ကွာတယ်။ Published v0.3.0 အကုန် live (npm, PyPI, crates.io, Go proxy)။
+ 
+ - JS: `ToolRegistry`, `define`, `await call`
+ - Python: `ToolRegistry`, `define(Tool(...))`, `call(..., resource=...)`
+diff --git a/site/en/19-agent-basics.html b/site/en/19-agent-basics.html
+index 95a807b..4981276 100644
+--- a/site/en/19-agent-basics.html
++++ b/site/en/19-agent-basics.html
+@@ -225,16 +225,16 @@ header.top{max-width:100vw}
+ <h2 id="step-1-the-pieces">Step 1: The pieces<a class="anchor" href="#step-1-the-pieces" aria-label="Link to section">#</a></h2>
+ <ul><li><strong>Tool</strong>: name, description, input schema, permission, handler.</li><li><strong>Grant</strong>: what you allow, e.g. <code>fs.read:./data</code> or <code>pure:</code>.</li><li><strong>Registry</strong>: holds tools, checks every call.</li><li><strong>Audit</strong>: every call recorded (allowed / denied / not_checked).</li></ul>
+ <h2 id="step-2-install-an-sdk">Step 2: Install an SDK<a class="anchor" href="#step-2-install-an-sdk" aria-label="Link to section">#</a></h2>
+-<div class="codeblock"><div class="codebar"><span class="codelang">bash</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="lang-bash">npm install @zepalang/sdk@0.2.0
+-pip install zepa-sdk==0.2.0
+-cargo add zepa-sdk@0.2.0
+-go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.2.0</code></pre></div>
++<div class="codeblock"><div class="codebar"><span class="codelang">bash</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="lang-bash">npm install @zepalang/sdk@0.3.0
++pip install zepa-sdk==0.3.0
++cargo add zepa-sdk@0.3.0
++go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.3.0</code></pre></div>
+ <h2 id="step-3-first-call-javascript">Step 3: First call (JavaScript)<a class="anchor" href="#step-3-first-call-javascript" aria-label="Link to section">#</a></h2>
+ <div class="codeblock"><div class="codebar"><span class="codelang">js</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="lang-js">import { ToolRegistry } from &quot;@zepalang/sdk/agent&quot;;
+ const tools = new ToolRegistry({ grants: [&quot;pure:&quot;] });
+ tools.define({ name: &quot;summarize&quot;, inputSchema: { text: &quot;string&quot; }, permission: &quot;pure&quot;, handler: ({text}) =&gt; text.slice(0, 20) });
+ console.log(await tools.call(&quot;summarize&quot;, { text: &quot;hello agent&quot; }));</code></pre></div>
+-<p>Published SDKs are v0.2.0 (repo version 0.3.0 is not yet published), so the install commands above pin 0.2.0. Check the import path in the SDK README for your version before copying.</p>
++<p>Published SDKs are v0.3.0 (live on npm, PyPI, crates.io and the Go proxy since 2026-12-31), so the install commands above pin 0.3.0. Check the import path in the SDK README for your version before copying.</p>
+ <h2 id="honest-limits">Honest limits<a class="anchor" href="#honest-limits" aria-label="Link to section">#</a></h2>
+ <p>The registry is not an OS sandbox. Native <code>[permissions]</code> enforcement in zepa.toml is a separate increment. Keep handlers small and grants narrow.</p>
+ <h2 id="exercises">Exercises<a class="anchor" href="#exercises" aria-label="Link to section">#</a></h2>
+diff --git a/site/en/21-sdk-agents.html b/site/en/21-sdk-agents.html
+index 15b1c2c..acc000d 100644
+--- a/site/en/21-sdk-agents.html
++++ b/site/en/21-sdk-agents.html
+@@ -221,7 +221,7 @@ header.top{max-width:100vw}
+ <a class="langbtn" href="../mm/21-sdk-agents.html">မြန်မာ</a>
+ </header>
+ <div class="layout"><aside class="side" id="side" aria-label="Lessons"><h4>Getting Started</h4><a class="" href="01-install.html"><span class="n">01</span>Installing Zepa</a><a class="" href="02-hello.html"><span class="n">02</span>Hello, Zepa</a><h4>The Language</h4><a class="" href="03-variables.html"><span class="n">03</span>Variables and Values</a><a class="" href="04-functions.html"><span class="n">04</span>Functions</a><a class="" href="05-types.html"><span class="n">05</span>Types</a><a class="" href="06-control.html"><span class="n">06</span>Control Flow</a><a class="" href="07-modules.html"><span class="n">07</span>Modules</a><a class="" href="08-classes.html"><span class="n">08</span>Classes</a><a class="" href="09-errors.html"><span class="n">09</span>Errors</a><h4>Building Projects</h4><a class="" href="10-testing.html"><span class="n">10</span>Testing</a><a class="" href="11-packages.html"><span class="n">11</span>Packages</a><a class="" href="12-cli.html"><span class="n">12</span>The CLI</a><h4>Reference</h4><a class="" href="13-spec.html"><span class="n">13</span>Specification and Status</a><a class="" href="14-stdlib.html"><span class="n">14</span>The Standard Library</a><a class="" href="15-http-json-sqlite.html"><span class="n">15</span>HTTP, JSON, and SQLite</a><a class="" href="16-security.html"><span class="n">16</span>Security</a><h4>Help</h4><a class="" href="17-faq.html"><span class="n">17</span>Frequently Asked Questions</a><a class="" href="18-changelog.html"><span class="n">18</span>Changelog</a><h4>Project Status</h4><a href="19-feature-matrix.html"><span class="n">19</span>Feature Matrix</a><a href="20-compiler-status.html"><span class="n">20</span>Compiler Status</a><h4>AI Agents</h4><a class="" href="19-agent-basics.html"><span class="n">19</span>AI Agent Basics</a><a class="" href="20-tool-registry.html"><span class="n">20</span>Tool Registry &amp; Permissions</a><a class="on" href="21-sdk-agents.html"><span class="n">21</span>Agent SDKs in Four Languages</a><a class="" href="22-safe-execution.html"><span class="n">22</span>Safe Execution</a><a class="" href="23-agent-examples.html"><span class="n">23</span>Agent Examples</a><a href="https://zepalang-dev.github.io/zepa-studio/"><span class="n">▶</span>Zepa Studio</a></aside><main class="doc" id="content"><div class="crumbs"><a href="../index.html">Zepa Docs</a> / AI Agents / 21. Agent SDKs in Four Languages</div><h1 id="21-agent-sdks-in-four-languages">21. Agent SDKs in Four Languages</h1>
+-<p>Same contract, four SDKs — published <strong>v0.2.0</strong> (repo version 0.3.0, not yet published). Names differ by language convention only.</p>
++<p>Same contract, four SDKs — published <strong>v0.3.0</strong> (live on npm, PyPI, crates.io and the Go proxy). Names differ by language convention only.</p>
+ <div class="tbl"><table><thead><tr><th></th><th>JavaScript</th><th>Python</th><th>Rust</th><th>Go</th></tr></thead><tbody><tr><td>Registry</td><td><code>ToolRegistry</code></td><td><code>ToolRegistry</code></td><td><code>ToolRegistry::new(grants)</code></td><td><code>NewToolRegistry(grants)</code></td></tr><tr><td>Define</td><td><code>define({...})</code></td><td><code>define(Tool(...))</code></td><td><code>define(tool)</code></td><td><code>Define(Tool{...})</code></td></tr><tr><td>Call</td><td><code>await call(name, input, {resource})</code></td><td><code>call(name, input, resource=...)</code></td><td><code>call(name, &amp;input, resource)</code></td><td><code>Call(name, input, resource)</code></td></tr><tr><td>Grant check</td><td><code>grantCovers</code></td><td><code>grant_covers</code></td><td><code>grant_covers</code></td><td><code>GrantCovers</code></td></tr></tbody></table></div>
+ <h2 id="step-1-go-sketch">Step 1: Go sketch<a class="anchor" href="#step-1-go-sketch" aria-label="Link to section">#</a></h2>
+ <div class="codeblock"><div class="codebar"><span class="codelang">go</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="lang-go">tools := zepa.NewToolRegistry([]string{&quot;fs.read:./data&quot;, &quot;pure:&quot;})
+diff --git a/site/mm/19-agent-basics.html b/site/mm/19-agent-basics.html
+index 0e2665d..36b849e 100644
+--- a/site/mm/19-agent-basics.html
++++ b/site/mm/19-agent-basics.html
+@@ -225,12 +225,12 @@ header.top{max-width:100vw}
+ <h2 id="section">အဆင့် ၁<a class="anchor" href="#section" aria-label="Link to section">#</a></h2>
+ <ul><li><strong>Tool</strong>: name, description, schema, permission, handler</li><li><strong>Grant</strong>: ခွင့်ပြုချက် ဥပမာ <code>fs.read:./data</code>, <code>pure:</code></li><li><strong>Registry</strong>: tool တွေ ထိန်းပြီး call တိုင်း စစ်တယ်</li><li><strong>Audit</strong>: allowed / denied / not_checked မှတ်တယ်</li></ul>
+ <h2 id="install">အဆင့် ၂ Install<a class="anchor" href="#install" aria-label="Link to section">#</a></h2>
+-<div class="codeblock"><div class="codebar"><span class="codelang">bash</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="lang-bash">npm install @zepalang/sdk@0.2.0
+-pip install zepa-sdk==0.2.0
+-cargo add zepa-sdk@0.2.0
+-go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.2.0</code></pre></div>
++<div class="codeblock"><div class="codebar"><span class="codelang">bash</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="lang-bash">npm install @zepalang/sdk@0.3.0
++pip install zepa-sdk==0.3.0
++cargo add zepa-sdk@0.3.0
++go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.3.0</code></pre></div>
+ <h2 id="section">သတိ<a class="anchor" href="#section" aria-label="Link to section">#</a></h2>
+-<p>Published SDK က v0.2.0 ပါ (repo version 0.3.0 publish မလုပ်ရသေး)၊ ဒါကြောင့် install command တွေမှာ 0.2.0 pin ထားပါတယ်။ Registry က OS sandbox မဟုတ်ပါ။ Grant ကျဉ်းကျဉ်းပဲ ပေးပါ။</p>
++<p>Published SDK က v0.3.0 ပါ (npm, PyPI, crates.io, Go proxy မှာ 2026-12-31 ကတည်းက live)၊ ဒါကြောင့် install command တွေမှာ 0.3.0 pin ထားပါတယ်။ Registry က OS sandbox မဟုတ်ပါ။ Grant ကျဉ်းကျဉ်းပဲ ပေးပါ။</p>
+ <h2 id="section">လေ့ကျင့်ရန်<a class="anchor" href="#section" aria-label="Link to section">#</a></h2>
+ <p>Pure tool တစ်ခု ထပ်ထည့်ပြီး audit ဖတ်ပါ။</p><div class="pager"><a href="18-changelog.html"><small>← Previous</small>18. Changelog</a><a class="next" href="20-tool-registry.html"><small>Next →</small>20. Tool Registry နှင့် Permission</a></div><p class="editline"><a href="mm/19-agent-basics.html">Found a mistake? Edit this page on GitHub</a></p></main><aside class="toc"><h4>On this page</h4><a class="" href="#section">အဆင့် ၁</a><a class="" href="#install">အဆင့် ၂ Install</a><a class="" href="#section">သတိ</a><a class="" href="#section">လေ့ကျင့်ရန်</a></aside></div><div class="scrim" id="scrim"></div>
+ <footer class="site">
+diff --git a/site/mm/21-sdk-agents.html b/site/mm/21-sdk-agents.html
+index 9d461ed..573b4f9 100644
+--- a/site/mm/21-sdk-agents.html
++++ b/site/mm/21-sdk-agents.html
+@@ -221,7 +221,7 @@ header.top{max-width:100vw}
+ <a class="langbtn" href="../en/21-sdk-agents.html">English</a>
+ </header>
+ <div class="layout"><aside class="side" id="side" aria-label="Lessons"><h4>စတင်ရန်</h4><a class="" href="01-install.html"><span class="n">01</span>Zepa သွင်းနည်း (Installing Zepa)</a><a class="" href="02-hello.html"><span class="n">02</span>Hello, Zepa</a><h4>Language အခြေခံ</h4><a class="" href="03-variables.html"><span class="n">03</span>Variables and Values</a><a class="" href="04-functions.html"><span class="n">04</span>Functions</a><a class="" href="05-types.html"><span class="n">05</span>Types</a><a class="" href="06-control.html"><span class="n">06</span>Control Flow</a><a class="" href="07-modules.html"><span class="n">07</span>Modules</a><a class="" href="08-classes.html"><span class="n">08</span>Classes</a><a class="" href="09-errors.html"><span class="n">09</span>Errors</a><h4>Project တည်ဆောက်ခြင်း</h4><a class="" href="10-testing.html"><span class="n">10</span>Testing (စမ်းသပ်ခြင်း)</a><a class="" href="11-packages.html"><span class="n">11</span>Packages (ပက်ကေ့ဂျ်များ)</a><a class="" href="12-cli.html"><span class="n">12</span>CLI (Command-Line Interface)</a><h4>Reference</h4><a class="" href="13-spec.html"><span class="n">13</span>Specification နှင့် အခြေအနေ</a><a class="" href="14-stdlib.html"><span class="n">14</span>Standard Library (Stdlib)</a><a class="" href="15-http-json-sqlite.html"><span class="n">15</span>HTTP, JSON နှင့် SQLite</a><a class="" href="16-security.html"><span class="n">16</span>Security — လုံခြုံစွာ Run ခြင်း</a><h4>အကူအညီ</h4><a class="" href="17-faq.html"><span class="n">17</span>FAQ — မကြာခဏ မေးလေ့ရှိသော မေးခွန်းများ</a><a class="" href="18-changelog.html"><span class="n">18</span>Changelog — Version မှတ်တမ်း</a><h4>Project အခြေအနေ</h4><a href="19-feature-matrix.html"><span class="n">19</span>Feature Matrix</a><a href="20-compiler-status.html"><span class="n">20</span>Compiler Status</a><h4>AI Agents</h4><a class="" href="19-agent-basics.html"><span class="n">19</span>AI Agent အခြေခံ</a><a class="" href="20-tool-registry.html"><span class="n">20</span>Tool Registry နှင့် Permission</a><a class="on" href="21-sdk-agents.html"><span class="n">21</span>Agent SDK များ (JS/Python/Rust/Go)</a><a class="" href="22-safe-execution.html"><span class="n">22</span>လုံခြုံစွာ Run ခြင်း</a><a class="" href="23-agent-examples.html"><span class="n">23</span>Zepa Agent ဥပမာများ</a><a href="https://zepalang-dev.github.io/zepa-studio/"><span class="n">▶</span>Zepa Studio</a></aside><main class="doc" id="content"><div class="crumbs"><a href="../index-mm.html">Zepa Docs</a> / AI Agents / 21. Agent SDK များ (JS/Python/Rust/Go)</div><h1 id="21-agent-sdk-js-python-rust-go">21. Agent SDK များ (JS/Python/Rust/Go)</h1>
+-<p>Contract တူတူပဲ၊ နာမည်ပဲ language အလိုက် ကွာတယ်။ Published v0.2.0 အကုန် live (repo version 0.3.0၊ publish မလုပ်ရသေး)။</p>
++<p>Contract တူတူပဲ၊ နာမည်ပဲ language အလိုက် ကွာတယ်။ Published v0.3.0 အကုန် live (npm, PyPI, crates.io, Go proxy)။</p>
+ <ul><li>JS: <code>ToolRegistry</code>, <code>define</code>, <code>await call</code></li><li>Python: <code>ToolRegistry</code>, <code>define(Tool(...))</code>, <code>call(..., resource=...)</code></li><li>Rust: <code>ToolRegistry::new(grants)</code>, <code>define</code>, <code>call</code></li><li>Go: <code>NewToolRegistry(grants)</code>, <code>Define</code>, <code>Call</code></li></ul>
+ <p>SDK client က <code>zepa</code> binary ကို wrap လုပ်တယ် (<code>check --json</code>)။ Zepa v2.14.0 အရင် install လုပ်ပါ၊ SDK မှာ compiler မပါပါ။</p>
+ <h2 id="section">လေ့ကျင့်ရန်<a class="anchor" href="#section" aria-label="Link to section">#</a></h2>
