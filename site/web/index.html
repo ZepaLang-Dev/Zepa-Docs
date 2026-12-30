@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zepa Web Docs — Learn & Start</title><meta name="description" content="Zepa Web docs — learn and start building with Shape / Action / Screen.">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header><div class="header-in"><button class="iconbtn" id="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="logo" href="#">Zepa <span>Web</span><small>Docs</small></a>
+<nav><a class="hide" href="en/core-idea.html">Learn</a><a class="hide" href="en/quick-start.html">Start</a>
+<a class="github" href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a class="lang" href="index-mm.html">မြန်မာ</a>
+<button class="iconbtn" id="theme" aria-label="Toggle theme"></button></nav></div></header>
+<div class="layout"><aside class="side"><input id="search" placeholder="Search docs…"><h4>Get started</h4><a href="en/quick-start.html">Quick start</a><a href="en/install.html">Install</a><a href="en/first-app.html">Your first app</a><h4>Learn</h4><a href="en/core-idea.html">Core idea</a><a href="en/shape.html">Shape (model)</a><a href="en/action.html">Action (view)</a><a href="en/screen.html">Screen (template)</a><a href="en/routes-guards.html">Routes & guards</a><a href="en/database.html">Database</a><a href="en/frontend.html">React / Vue / Vite</a><a href="en/auth-security.html">Security</a><h4>Reference</h4><a href="en/commands.html">Commands</a><a href="en/status.html">Status & limits</a><a href="en/status.html">Full documents</a></aside>
+<main><div class="hero"><span class="badge">Design frozen v2.3</span><h1>Zepa Web</h1>
+<p><strong>One declaration, explicit surfaces, per-field control.</strong> Shape / Action / Screen — MVT with Zepa's own names and <code>@</code> screen syntax, vertical slices, explicit wiring. Auto-generate the boring CRUD. Never auto-guess custom actions.</p>
+<div class="btns"><a class="btn" href="en/quick-start.html">Start building</a><a class="btn ghost" href="en/core-idea.html">Learn the flow</a></div></div>
+<div class="status"><strong>Status (honest):</strong> dispatch core test-passed. <code>http_serve</code> builtin pending — not a runnable server yet. Registry <code>web</code> 0.1.0 live, 0.2.0 re-pack pending. Inertia protocol-compatible by design, adapter verification pending. SQLite is the only runnable database today; Postgres/MySQL/MongoDB/Redis are driver-ready.</div>
+<div class="cards">
+<div class="card"><h3>Shape</h3><p>Declare data once. Expose admin, API, form and SPA surfaces explicitly, field by field.</p></div>
+<div class="card"><h3>Action</h3><p>Custom logic stays explicit — return a Screen, JSON, or an Inertia page.</p></div>
+<div class="card"><h3>Screen</h3><p>Own <code>@</code> template syntax, escaped by default, raw only for sanitized html fields.</p></div>
+<div class="card"><h3>Safe by default</h3><p>Parameterized SQL, CSRF, server-side sessions, draft rows never leak to the API.</p></div></div>
+
+<section id="start"><h2>Quick start</h2>
+<div class="step"><div class="num">1</div><div><strong>Install Zepa</strong> — get the v2.13.0 release, then check <code>zepa --version</code>.</div></div>
+<div class="step"><div class="num">2</div><div><strong>Add the web package</strong><pre>zepa add web</pre></div></div>
+<div class="step"><div class="num">3</div><div><strong>Run the blog starter</strong> from the <a href="https://github.com/ZepaLang-Dev/zepa-web">framework repo</a> — dispatch demo returns <code>GET / 200</code> and API JSON today; the runnable server arrives with <code>http_serve</code>.</div></div></section>
+
+<section id="install"><h2>Install</h2><pre>zepa add web        # registry web 0.1.0 (live)
+zepa search web     # see package info
+zepa info web</pre><p>Packages are checksum-verified from the <a href="https://zepalang-dev.github.io/zepa-packages/index.json">official registry (79 packages)</a>. Index signing is pending — checksum-only for now.</p></section>
+
+<section id="first-app"><h2>Your first app</h2><pre>myapp/
+  zepa.toml
+  app.zp
+  schema.lock
+  migrations/
+  features/blog/blog.zp + screens/
+  shared/layout.html
+  public/
+  data/app.db
+  tests/</pre><p>Start with one feature folder (vertical slice). Split only when it hurts. One <code>app.zp</code> entry — no settings file, no magic discovery.</p></section>
+
+<section id="learn"><h2>Learn — core idea</h2><p>Declare a Shape once, then choose exactly which surfaces it appears on. Nothing is exposed unless you write it.</p>
+<pre>shape Post:
+    title: text required max 200
+    body: text
+    published: bool
+    author: ref User required index
+    expose: admin, api, form
+    hide_from_api: [published]
+    api_where: published: true
+    server_set: [author]</pre></section>
+
+<section id="shape"><h2>Shape (model)</h2><table><tr><th>Control</th><th>Meaning</th></tr>
+<tr><td><code>readonly</code></td><td>Nobody edits it through a surface</td></tr>
+<tr><td><code>hide_from_api</code></td><td>Field hidden from JSON</td></tr>
+<tr><td><code>api_where</code></td><td>Row filter — draft rows never reach the public API</td></tr>
+<tr><td><code>api_write</code></td><td>Fields a client may write</td></tr>
+<tr><td><code>server_set</code></td><td>Set by server from session/token, never from the request body</td></tr>
+<tr><td><code>guard: login</code></td><td>Surface requires login</td></tr></table>
+<p>Migrations are additive by default with Safe / Review / Blocked tiers; drops are manual only. <code>schema.lock</code> lives at the project root.</p></section>
+
+<section id="action"><h2>Action (view)</h2><p>Auto CRUD is generated from <code>expose</code>. Custom actions are never auto-guessed — you write them and choose the response explicitly:</p>
+<pre>route POST "/post" -&gt; create_post  guard [login, csrf]
+route POST "/api/v1/posts/:id:int/publish" -&gt; publish_api  guard [token]
+# plain POST /api/v1/posts is auto-generated by expose: api</pre></section>
+
+<section id="screen"><h2>Screen (template)</h2><p>Zepa's own syntax — no <code>{% %}</code>. Output is escaped by default.</p>
+<pre>@layout main
+@for post in posts
+  &lt;h2&gt;@{post.title}&lt;/h2&gt;
+  @if post.published
+    &lt;p&gt;@{post.body}&lt;/p&gt;
+  @else
+    &lt;p&gt;Draft&lt;/p&gt;
+  @endif
+@endfor</pre>
+<p><code>@raw{field}</code> works only for <code>html</code> fields and passes an allowlist sanitizer. Distinct end tags (<code>@endfor</code>, <code>@endif</code>) keep nesting readable for humans and AI agents.</p></section>
+
+<section id="routes"><h2>Routes &amp; guards</h2><p>Typed params (<code>:id:int</code> — <code>/post/abc</code> is a 404), manual routes beat auto routes, conflicts are check-time errors. Guards are per-route: browser routes use <code>[login, csrf]</code>, API routes use <code>[token]</code> (Bearer header only, no CSRF). Run <code>zepa web routes</code> to see the resolved table.</p></section>
+
+<section id="database"><h2>Database</h2><p>SQLite runs today (guest <code>db_*</code>, parameterized <code>?</code> binds only, authorizer-guarded). ORM relations and queryset are ready. Postgres, MySQL, MongoDB and Redis packages are builder/protocol-ready; network drivers wait for the tcp builtin — stated honestly, not hidden.</p></section>
+
+<section id="frontend"><h2>React / Vue / Inertia / Vite</h2><p>Use Zepa Web as the backend for a React or Vue SPA: Inertia-compatible page protocol (shell + <code>data-page</code>, then <code>X-Inertia</code> JSON), shared props, partial reloads, Vite dev proxy and production manifest asset tags. Adapter verification with the official npm packages is still pending.</p></section>
+
+<section id="security"><h2>Security</h2><ul>
+<li>Escaped screens, allowlist-sanitized raw html</li><li>Parameterized SQL, identifier validation</li>
+<li>Mass-assignment guard (<code>api_write</code> + <code>server_set</code>)</li>
+<li>Server-side sessions (opaque cookie id), CSRF form + header, login throttle 5/15min</li>
+<li>Ship gate fails on weak hashing, debug mode, or missing <code>schema.lock</code></li></ul></section>
+
+<section id="commands"><h2>Commands</h2><table><tr><th>Command</th><th>Does</th></tr>
+<tr><td><code>zepa web new</code></td><td>Scaffold a project</td></tr>
+<tr><td><code>zepa web dev</code></td><td>Dev server + hot reload (needs http_serve)</td></tr>
+<tr><td><code>zepa web check</code></td><td>Route/shape/screen conflicts</td></tr>
+<tr><td><code>zepa web routes</code></td><td>Resolved route table</td></tr>
+<tr><td><code>zepa web test</code></td><td>Test client, no server needed</td></tr>
+<tr><td><code>zepa web ship</code></td><td>Single binary, gated</td></tr></table></section>
+
+<section id="status"><h2>Status &amp; limits</h2><p>0.1.0 MVP: SQLite + blog end-to-end. 0.2: auto API + admin. 0.3: Postgres driver. Pending today: <code>http_serve</code>, argon2id builtin (ship gate blocks SHA-256), registry signing, Inertia adapter verification, SSR.</p></section>
+
+<section id="more"><h2>Full documents</h2><ul>
+<li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-FINAL-DETAILED.md">Full flow (EN)</a></li>
+<li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-V2.3.md">v2.3 freeze patch</a></li>
+<li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FRONTEND-INTEGRATION.md">React/Vue/Inertia/Vite</a></li>
+<li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/HTTP_SERVE.md">http_serve design</a></li>
+<li><a href="https://github.com/ZepaLang-Dev/zepa-web">Framework repo</a></li></ul></section></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="assets/site.js"></script></body></html>
