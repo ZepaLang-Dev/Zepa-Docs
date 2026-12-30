@@ -28,7 +28,7 @@ jobs:
           git show f32dce86a862400e193b75eb247b70134c356ccf:site/index.html > site/index.html
           sed -i 's/55 live/79 live/g; s/55 packages/79 packages/g' site/index.html || true
           grep -qi 'Lessons in English and Myanmar' site/index.html
-          test -f site/en/01-hello-zepa.html
+          test -f site/en/01-install.html
           test -f site/mm/index.html
           test -f site/web/index.html
           test -f site/web/en/quick-start.html
