@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — Zepa Docs</title>
+  <script>
+    // GitHub Pages publishes the site/ directory as the site root
+    // (see .github/workflows/pages.yml), so legacy URLs that still
+    // include the /site/ prefix, e.g. /Zepa-Docs/site/index.html,
+    // do not exist. Strip that prefix and redirect to the real page,
+    // preserving the query string and fragment.
+    (function () {
+      var path = window.location.pathname;
+      var redirected = path.replace(/\/site(\/|$)/, "/");
+      if (redirected !== path) {
+        window.location.replace(
+          redirected + window.location.search + window.location.hash
+        );
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Page not found</h1>
+    <p>The page you requested does not exist.</p>
+    <p><a href="/Zepa-Docs/">Go to the Zepa Docs home page</a></p>
+  </main>
+</body>
+</html>
