@@ -17,3 +17,6 @@ pending), Inertia adapter verification pending. Design frozen
 at v2.3 — docs update with every completed step, EN and MM.
 
 MIT. Topics: zepa, web-framework, docs.
+## AI agents
+
+Teach Claude Code, Codex or Cursor real Zepa with [zepa-skills](https://github.com/ZepaLang-Dev/zepa-skills) — Agent Skills + an MCP server, verified by the compiler. Install: clone that repo and copy its `skills/` folders into your agent's skills directory; see its README for Claude Code / Codex / Cursor setup and MCP configuration.
