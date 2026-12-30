@@ -11,7 +11,7 @@
 <h1>Form နဲ့ admin</h1>
 <p class="lead"><code>expose: form</code> က validation နဲ့ field generate လုပ်တယ်။ <code>expose: admin</code> က login-guarded admin generate လုပ်တယ်။ နှစ်ခုလုံး မတောင်းတဲ့ route ကို မထွင်ဘူး။</p>
 <h2>Form</h2>
-<p>0.1.0 မှာ <code>expose: form</code> ဆိုတာ generated validation + field generation ပဲ — auto form route မဟုတ်ဘူး။ Action ကိုယ်တိုင်ရေး၊ Shape နဲ့ validate လုပ်၊ error နဲ့ old input နဲ့ ပြန် render:</p>
+<p>0.2.0 မှာ <code>expose: form</code> ဆိုတာ generated validation + field generation ပဲ — auto form route မဟုတ်ဘူး။ Action ကိုယ်တိုင်ရေး၊ Shape နဲ့ validate လုပ်၊ error နဲ့ old input နဲ့ ပြန် render:</p>
 <pre>route GET  "/post/new" -&gt; new_post    guard [login]
 route POST "/post"     -&gt; create_post guard [login, csrf]
 # create_post: validate(shape, data) -> errors ? re-render : save + redirect</pre>
@@ -20,7 +20,7 @@ route POST "/post"     -&gt; create_post guard [login, csrf]
 <ul><li>List table + form field က Shape က generate၊ output escaped</li>
 <li>Public API က ဖျောက်ထားတဲ့ draft ကို admin (login-guarded) မှာ မြင်ရ</li>
 <li><code>admin_search</code> field၊ bounded pagination (20 default / 100 max) total နဲ့</li>
-<li>Admin polish (filter, ordering) က 0.2 အရာ — basic admin အရင်၊ honest label နဲ့</li></ul>
+<li>Admin polish (filter, ordering) က နောက်ပိုင်းအရာ — basic admin အရင်၊ honest label နဲ့</li></ul>
 <div class="callout">Admin က ကျန်တာတွေလိုပဲ ကြေညာချက်တစ်ခုတည်းက generate လုပ်တယ်။ Sync ထားရမယ့် ဒုတိယ admin model မရှိဘူး။</div>
 <div class="pager"><a class="prev" href="routes-guards.html"><span class="dir">← အရင်</span>Routes &amp; guards</a><a class="next" href="database.html"><span class="dir">နောက် →</span>Database နဲ့ ORM</a></div></main></div>
 <footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
