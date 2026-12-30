@@ -600,7 +600,7 @@ POST   /api/v1/posts/:id:int/publish   # custom action [token]</pre>
 <ul>
 <li><code>http_serve</code> builtin — on master for v2.15, not in v2.14; dispatch + static-decision core test-pass၊ runnable server မရောက်သေး</li>
 <li>argon2id/bcrypt builtin — အဲဒီအထိ ship gate က SHA-256 ကို ပိတ်ထား</li>
-<li>Registry <code>web</code> 0.2.0 re-pack; index signing (အခု checksum-only)</li>
+<li>Registry <code>web</code> 0.2.0 live (registry 79); index signing (အခု checksum-only)</li>
 <li>Inertia adapter npm verification; SSR</li>
 <li>Postgres/MySQL/MongoDB/Redis network driver (tcp builtin)</li>
 <li>Session-id CSPRNG builtin</li></ul>
