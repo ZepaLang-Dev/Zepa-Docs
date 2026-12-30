@@ -11,7 +11,7 @@
 <h1>Forms &amp; admin</h1>
 <p class="lead"><code>expose: form</code> generates validation and fields. <code>expose: admin</code> generates a login-guarded admin. Neither invents routes you did not ask for.</p>
 <h2>Forms</h2>
-<p>In 0.1.0, <code>expose: form</code> means generated validation + field generation only — no auto form routes. You write the action, validate with the Shape, and re-render with errors and old input:</p>
+<p>In 0.2.0, <code>expose: form</code> means generated validation + field generation only — no auto form routes. You write the action, validate with the Shape, and re-render with errors and old input:</p>
 <pre>route GET  "/post/new" -&gt; new_post    guard [login]
 route POST "/post"     -&gt; create_post guard [login, csrf]
 # create_post: validate(shape, data) -> errors ? re-render : save + redirect</pre>
@@ -20,7 +20,7 @@ route POST "/post"     -&gt; create_post guard [login, csrf]
 <ul><li>List table + form fields generated from the Shape, output escaped</li>
 <li>Drafts visible in admin (login-guarded) even though the public API hides them</li>
 <li><code>admin_search</code> fields, bounded pagination (20 default / 100 max) with totals</li>
-<li>Auto admin polish (filters, ordering) is a 0.2 item — basic admin first, honestly labelled</li></ul>
+<li>Auto admin polish (filters, ordering) is a later item — basic admin first, honestly labelled</li></ul>
 <div class="callout">Admin is generated from the same declaration as everything else. There is no second admin model to keep in sync.</div>
 <div class="pager"><a class="prev" href="routes-guards.html"><span class="dir">← Previous</span>Routes &amp; guards</a><a class="next" href="database.html"><span class="dir">Next →</span>Database &amp; ORM</a></div></main></div>
 <footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
