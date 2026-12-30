@@ -67,7 +67,7 @@ Output:
 pass
 ```
 
-The first true condition wins; the rest are skipped. `elif` chains work in v2.13.0; on v2.13.0 use this nested form.
+The first true condition wins; the rest are skipped. `elif` chains work since v2.13.0; on older versions use this nested form.
 
 Logic words test two things at once:
 
@@ -191,7 +191,7 @@ Output:
 - **Infinite `while`:** if nothing inside changes the condition, the loop
   never ends. Check that each repeat moves toward making it false.
 - **Invented keywords:** no `match` or string interpolation in confirmed
-  syntax. `elif` needs v2.13.0; nest `if` on v2.13.0.
+  syntax. `elif` needs v2.13.0 or newer; nest `if` on older versions.
 
 ## 6.6 Exercise
 
@@ -223,8 +223,8 @@ Hint: loop over `range(10)` and add 1.
 
 [← Previous: 5. Types](05-types.md) · [Next: 7. Modules →](07-modules.md)
 
-> **Honesty note:** Zepa v2.13.0 is B4 certified within its
+> **Honesty note:** Zepa v2.14.0 is B4 partial (Linux+Windows only; macOS pending) within its
 > acceptance-contract scope; the parser, type inference, and typed IR are
 > still partial, and the shipped CLI is the Rust reference
 > (`self_hosted=false`). `elif` shipped in v2.13.0
-> (unreleased); other syntax not shown here is unconfirmed.
+> ; other syntax not shown here is unconfirmed.

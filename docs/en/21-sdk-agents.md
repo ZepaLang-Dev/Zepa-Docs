@@ -1,6 +1,6 @@
 # 21. Agent SDKs in Four Languages
 
-Same contract, four SDKs v0.2.0. Names differ by language convention only.
+Same contract, four SDKs — published **v0.2.0** (repo version 0.3.0, not yet published). Names differ by language convention only.
 
 | | JavaScript | Python | Rust | Go |
 |---|---|---|---|---|
@@ -23,7 +23,7 @@ let mut tools = ToolRegistry::new(vec!["pure:".to_string()]);
 ```
 
 ## Step 3: Check Zepa code from any SDK
-SDK clients wrap the `zepa` binary (`check --json`, schema `zepa.check`). Install Zepa v2.13.0 first; SDKs do not bundle the compiler.
+SDK clients wrap the `zepa` binary (`check --json`, schema `zepa.check`). Install Zepa v2.14.0 first; SDKs do not bundle the compiler.
 
 ## Exercises
 Pick your language, run its agent example, then port one tool to another SDK.

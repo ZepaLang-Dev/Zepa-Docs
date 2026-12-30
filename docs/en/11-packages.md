@@ -66,16 +66,10 @@ review the difference before committing.
 ## 11.4 Known gaps — read before depending on packages
 
 
-- **Greedy resolver, no backtracking.** If the first version choice leads to
-  a conflict later, the resolver does not backtrack and try another
-  combination. A dependency set that a smarter resolver could satisfy may
-  fail here; the workaround is to adjust the versions you request.
-- **`ZEPA_OFFLINE=0` bug.** Setting the offline flag to `0` does not behave
-  as "online" the way you would expect. Do not rely on `ZEPA_OFFLINE=0` to
-  re-enable network access; unset the variable instead.
-- **No `zepa remove` or `zepa clean`.** Those commands do not exist yet.
-  Removing a dependency means editing the manifest yourself and re-running
-  `zepa lock`; cleaning generated state is a manual job.
+- **Resolver backtracking, correct `ZEPA_OFFLINE=0` parsing, and
+  `zepa remove`/`zepa clean` shipped in v2.13.0** (see 11.8). Older lessons
+  describing a greedy resolver, the offline-flag bug, or missing
+  remove/clean describe pre-v2.13.0 builds.
 - **`zepa build` is validation-only.** It checks the project but produces no
   artifact — no binary, no bundle. Do not script a release around a build
   output that is not created.
@@ -92,8 +86,7 @@ review the difference before committing.
   the artifact before announcing a release.
 - **Leaving the name as `hello-zepa`:** every later record inherits the
   template name.
-- **Scripting `zepa remove` / `zepa clean`:** they are missing; a script that
-  calls them will fail.
+- **Scripting `zepa remove` / `zepa clean` on a pre-v2.13.0 build:** they shipped in v2.13.0; older binaries will fail.
 
 ## 11.6 Exercise / checklist
 
@@ -103,23 +96,21 @@ review the difference before committing.
    identical both times.
 3. Checklist for a shareable project: real `[package]` name, `zepa.toml` and
    `zepa.lock` committed together, `zepa check` and `zepa test` passing, no
-   script depending on `remove`, `clean`, or a `build` artifact.
+   script depending on a `build` artifact.
 
 ## 11.7 Summary
 
 - `zepa.toml` names the project (`[package]` / `name`) and records intent;
   `zepa.lock` records the exact resolved set, deterministically.
 - Workflow: `zepa init` → rename → `zepa add` → `zepa lock` → check/test/run.
-- Current gaps: greedy resolver without backtracking, the `ZEPA_OFFLINE=0`
-  bug, validation-only `zepa build`, and missing `remove`/`clean`.
+- Current gaps: validation-only `zepa build` and the `hello-zepa` template name. (Backtracking, `ZEPA_OFFLINE=0` parsing, and `remove`/`clean` shipped in v2.13.0.)
 
-## 11.8 The package registry (live 2026-12-26)
+## 11.8 The package registry (current status)
 
 The static registry is live at
 [https://zepalang-dev.github.io/zepa-packages/index.json](https://zepalang-dev.github.io/zepa-packages/index.json)
 (repo: [ZepaLang-Dev/zepa-packages](https://github.com/ZepaLang-Dev/zepa-packages)).
-Official packages: 5 live (all 0.1.0, zero dependencies — `sqlite`/`jwt` use guest `db_*`/`crypto` and work with the released v2.13.0 binary, e.g. `zepa add sqlite`); 5 more prepared (`env`, `datetime`, `csv`, `http`, `markdown`, all `zepa >=2.13.0`) — registry push pending, not in the live index yet,
-SHA-256-checksummed:
+The live index currently lists **79 packages**, including `web` **0.2.0**; maintainer signing is still pending (see honest limits below). Examples from the index (`sqlite`/`jwt` use guest `db_*`/`crypto` and work with the released binary, e.g. `zepa add sqlite`), SHA-256-checksummed:
 
 | Package | What it does |
 |---|---|
@@ -134,21 +125,21 @@ https://zepalang-dev.github.io/zepa-packages/templates/index.json
 (`hello`, `cli`, `api`, `library`).
 
 Honest limits today: the index is checksum-verified; maintainer signing
-(`index.json.asc`) is pending, so signature verification is not claimed.
+(`index.json.asc`) is pending, so signature verification is not claimed. A listing is not a guarantee that every package is feature-complete — many are pure/builder helpers rather than device/network integrations.
 `zepa search` / `info` / `add` (resolve + lock + install with a permission
 prompt) / `remove` / `clean` / `publish --dry-run`, plus `.pkg` extraction and
 import resolution shipped in **v2.13.0** (2026-12-26), together with
 resolver backtracking and correct `ZEPA_OFFLINE=0` parsing. With the
-v2.13.0 binary: `zepa search json`, `zepa add json`, `zepa add sqlite`.
+current binary: `zepa search json`, `zepa add json`, `zepa add sqlite`.
 
 ← Previous: [10. Testing](10-testing.md) · Next: [12. CLI](12-cli.md) →
 
 ---
 
-> **Honesty footer — Zepa v2.13.0.** B4 certified within its
+> **Honesty footer — Zepa v2.14.0.** B4 partial (Linux+Windows only; macOS pending) within its
 > acceptance-contract scope only; parser, type checking, and typed IR are
 > still partial. The shipped CLI is the Rust reference implementation
-> (`self_hosted=false`), and native binary release assets are published and
-> checksum/signature-verified (18 assets). A
+> (`self_hosted=false`), and v2.14.0 Linux+Windows binaries are published with
+> per-archive SHA-256 checksums; macOS is pending. A
 > `zepa check --json` schema v1 is prepared; do not treat it as a shipped,
 > stable interface yet.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate detailed Zepa Web docs pages (EN + MM) under site/en and site/my.
+"""Generate detailed Zepa Web docs pages (EN + MM) under site/web/en and site/web/my.
 Edit PAGES below, then run: python3 tools/build_site.py
 Home pages share site/assets/style.css + site.js (sync_home keeps header in step);
 their sidebar links are rewritten to point at the generated pages.
@@ -7,7 +7,7 @@ their sidebar links are rewritten to point at the generated pages.
 import pathlib, html, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"
+SITE = ROOT / "site" / "web"  # Zepa Web docs live under /web/; site/en|mm are language lessons
 
 # slug, group_en, group_my, title_en, title_my, body_en, body_my
 PAGES = [

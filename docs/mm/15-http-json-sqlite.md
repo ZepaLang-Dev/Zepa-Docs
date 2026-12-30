@@ -5,7 +5,7 @@ data ကို JSON အဖြစ် ပြန်ပေးတာနဲ့ databas
 HTTP, JSON, SQLite လမ်းကြောင်းကို ရှင်းပြပါမယ်။ ဒါပေမယ့် အစမှာတင် ရိုးသားစွာ
 ပြောထားရမှာက လက်ရှိ အခြေအနေက contract အဆင့်မှာ ရှိသေးတယ် ဆိုတာပါ။
 
-> **သတိ:** HTTP router contract နဲ့ host adapter ရှိပေမယ့် real socket မရှိသေးပါ။
+> **သတိ:** HTTP router contract နဲ့ host adapter ရှိပေမယ့် v2.14.0 binary မှာ real socket မရှိသေးပါ (`http_serve` က master မှာ v2.15 အတွက် ရှိပြီး v2.14 မှာ မပါပါ၊ registry `web` package က 0.2.0၊ package 79 ခုထဲက တစ်ခုဖြစ်ပြီး signing ကျန်သေးပါတယ်)။
 > ဆိုလိုတာက port ဖွင့်ပြီး browser ကနေ တကယ် ခေါ်လို့ ရသေးတာ မဟုတ်ပါဘူး။
 > SQLite ဘက်မှာလည်း parameterized query သာ ခွင့်ပြုပြီး SQL execution ကို
 > အပြည့်အဝ သက်သေမပြရသေးပါ။

@@ -2,7 +2,7 @@
 
 Manifest သည် project အမည်နှင့် မှီခိုမှုများကို မှတ်တမ်းတင်သည်။ Zepa တွင်
 ထိုဖိုင်မှာ `zepa.toml` ဖြစ်ပြီး အတိအကျ resolve လုပ်ပြီးသော dependency set ကို
-`zepa.lock` တွင် ထားသည်။ ဤသင်ခန်းစာတွင် v2.13.0 ၏ package gaps များကိုလည်း
+`zepa.lock` တွင် ထားသည်။ ဤသင်ခန်းစာတွင် v2.14.0 ၏ package gaps များကိုလည်း
 ရိုးသားစွာ ဖော်ပြထားသည်။
 
 ## 11.1 Commands
@@ -66,15 +66,10 @@ zepa lock
 
 ## 11.4 သိထားရမည့် gaps
 
-- **Greedy resolver၊ backtracking မရှိ။** ပထမရွေးချယ်မှုကြောင့် conflict
-  ဖြစ်လျှင် resolver က နောက်ပြန်ဆုတ်၍ အခြားပေါင်းစပ်မှုကို မစမ်းပါ။
-  တောင်းဆိုသော versions များကို ပြင်ခြင်းသာ workaround ဖြစ်သည်။
-- **`ZEPA_OFFLINE=0` bug။** `0` ထားခြင်းသည် မျှော်လင့်သလို "online"
-  မဖြစ်ပါ။ Network ပြန်ဖွင့်ရန် ထိုတန်ဖိုးကို မမှီခိုဘဲ variable ကို
-  unset လုပ်ပါ။
-- **`zepa remove` နှင့် `zepa clean` မရှိသေး။** Dependency ဖယ်ရှားရန် manifest
-  ကိုယ်တိုင်ပြင်ပြီး `zepa lock` ပြန် run ရမည်။ Clean လုပ်ခြင်းလည်း လက်ဖြင့်
-  လုပ်ရသည်။
+- **Resolver backtracking၊ `ZEPA_OFFLINE=0` parsing အမှန်နှင့်
+  `zepa remove`/`zepa clean` တို့ v2.13.0 တွင် ပါပြီး** (11.8 ကြည့်ပါ)။
+  Greedy resolver/offline bug/remove-clean မရှိဟု ဆိုသော စာဟောင်းများက
+  v2.13.0 မတိုင်မီ build များကို ပြောခြင်း ဖြစ်သည်။
 - **`zepa build` သည် validation-only။** Project ကို စစ်သော်လည်း artifact
   (binary/bundle) မထုတ်ပါ။ Build output ကို မျှော်လင့်၍ release script
   မရေးပါနှင့်။
@@ -89,8 +84,7 @@ zepa lock
   Manifest ပြင်ပြီး lock ပြန်ထုတ်ပါ။
 - **`zepa build` က တစ်ခုခု ထုတ်သည်ဟု ထင်ခြင်း:** validation သာ ဖြစ်သည်။
 - **အမည်ကို `hello-zepa` အတိုင်း ထားခြင်း။**
-- **`zepa remove` / `zepa clean` ကို script တွင် သုံးခြင်း:** မရှိသေးသောကြောင့်
-  ကျရှုံးမည်။
+- **`zepa remove` / `zepa clean` ကို v2.13.0 မတိုင်မီ build တွင် သုံးခြင်း:** v2.13.0 တွင် ပါပြီး၊ build အဟောင်းမှာ ကျရှုံးမည်။
 
 ## 11.6 လေ့ကျင့်ခန်း / checklist
 
@@ -98,7 +92,7 @@ zepa lock
    `zepa check` run ပါ။
 2. ဘာမျှမပြောင်းဘဲ `zepa lock` နှစ်ခါ run ပြီး `zepa.lock` တူညီကြောင်း စစ်ပါ။
 3. Checklist: `[package]` အမည်အစစ်၊ `zepa.toml` နှင့် `zepa.lock` အတူ commit၊
-   `zepa check`/`zepa test` အောင်၊ `remove`/`clean`/build artifact ကို မှီခိုသော
+   `zepa check`/`zepa test` အောင်၊ build artifact ကို မှီခိုသော
    script မရှိ။
 
 ## 11.7 အကျဉ်းချုပ်
@@ -106,16 +100,14 @@ zepa lock
 - `zepa.toml` သည် အမည် (`[package]` / `name`) နှင့် ရည်ရွယ်ချက်၊ `zepa.lock`
   သည် deterministic ဖြစ်သော အတိအကျ set ဖြစ်သည်။
 - Workflow: `zepa init` → အမည်ပြင် → `zepa add` → `zepa lock` → check/test/run။
-- Gaps: backtracking မရှိသော greedy resolver၊ `ZEPA_OFFLINE=0` bug၊
-  validation-only `zepa build`၊ `remove`/`clean` မရှိသေး။
+- Gaps: validation-only `zepa build` နှင့် `hello-zepa` template အမည်။ (Backtracking၊ `ZEPA_OFFLINE=0` parsing နှင့် `remove`/`clean` တို့ v2.13.0 တွင် ပါပြီး။)
 
-## 11.8 Package registry (2026-12-26 live)
+## 11.8 Package registry (လက်ရှိ အခြေအနေ)
 
 Static registry live ဖြစ်ပြီ:
 [https://zepalang-dev.github.io/zepa-packages/index.json](https://zepalang-dev.github.io/zepa-packages/index.json)
 (repo: [ZepaLang-Dev/zepa-packages](https://github.com/ZepaLang-Dev/zepa-packages))။
-Official package live ၅ ခု (အားလုံး 0.1.0 — `sqlite`/`jwt` released v2.13.0 binary ဖြင့် သုံးနိုင်၊ ဥပမာ `zepa add sqlite`)၊ နောက် ၅ ခု (`env`/`datetime`/`csv`/`http`/`markdown`, `zepa >=2.13.0`) ပြင်ပြီး registry push ကျန်၊ live index မှာ မပါသေး၊
-dependency မရှိ၊ SHA-256 checksum ပါသည်:
+Live index မှာ လက်ရှိ **package 79 ခု** ပါပြီး `web` **0.2.0** အပါအဝင် ဖြစ်ပါတယ်၊ maintainer signing ကတော့ ကျန်သေးပါတယ် (အောက်က honest limit ကြည့်ပါ)။ Index ထဲက ဥပမာများ (`sqlite`/`jwt` released binary ဖြင့် သုံးနိုင်၊ ဥပမာ `zepa add sqlite`)၊ SHA-256 checksum ပါသည်:
 
 | Package | လုပ်ဆောင်ချက် |
 |---|---|
@@ -130,9 +122,8 @@ https://zepalang-dev.github.io/zepa-packages/templates/index.json
 (`hello`, `cli`, `api`, `library`)။
 
 Honest limit: index သည် checksum-verified သာ ဖြစ်သည်။ Maintainer signing
-(`index.json.asc`) ကျန်သေးသောကြောင့် signature verification ဟု မဆိုပါ။
+(`index.json.asc`) ကျန်သေးသောကြောင့် signature verification ဟု မဆိုပါ။ Listing ပါတိုင်း package တိုင်း feature-complete မဟုတ်ပါ — အများစုက device/network integration မဟုတ်ဘဲ pure/builder helper များ ဖြစ်ပါတယ်။
 `zepa search` / `info` / `add` (resolve + lock + install + permission prompt) /
 `remove` / `clean` / `publish --dry-run` နှင့် `.pkg` extraction၊ import
-resolution တို့ ပြင်ဆင်ထားသော်လည်း **released v2.13.0 binary တွင်
-မပါသေးပါ**။ Resolver backtracking နှင့် `ZEPA_OFFLINE=0` parsing အမှန်သည်
-v2.13.0 (2026-12-26) တွင် ပါပြီး ဖြစ်သည်။ v2.13.0 binary ဖြင့် <code>zepa add json</code> / <code>zepa add sqlite</code> သုံးနိုင်သည်။
+resolution တို့နှင့် resolver backtracking၊ `ZEPA_OFFLINE=0` parsing အမှန်တို့သည်
+v2.13.0 (2026-12-26) တွင် ပါပြီး ဖြစ်သည်။ လက်ရှိ binary ဖြင့် <code>zepa add json</code> / <code>zepa add sqlite</code> သုံးနိုင်သည်။

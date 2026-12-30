@@ -15,7 +15,7 @@ Changelog ဆိုတာ version တစ်ခုချင်းစီမှာ 
 
 - changelog ကို ဘယ်လို ဖတ်ရမလဲ သိမယ်။
 - v2.11.19 မှာ ဘာတွေ ပါလဲ၊ ဘာတွေ မပါသေးဘူးလဲ ခွဲခြားနိုင်မယ်။
-- binary asset 18 ခုနဲ့ platform ထောက်ပံ့မှုကို သိမယ်။
+- v2.11.19 (historical) binary asset 18 ခုနဲ့ platform ထောက်ပံ့မှုကို သိမယ်။ လက်ရှိ v2.14.0 က Linux+Windows only၊ macOS pending။
 - upgrade မလုပ်ခင် ဘာတွေ စစ်ရမလဲ သိမယ်။
 - version နံပါတ်ရဲ့ အဓိပ္ပာယ်ကို နားလည်မယ်။
 
@@ -45,22 +45,21 @@ Changelog ဆိုတာ version တစ်ခုချင်းစီမှာ 
 နံပါတ် ကြီးလာတိုင်း ကိုယ့် code အကုန် ပျက်သွားမယ်လို့ မဆိုလိုပါဘူး။
 ဒါပေမယ့် upgrade လုပ်တိုင်း ကိုယ့် program ကို ပြန် run ပြီး စစ်သင့်ပါတယ်။
 
-## အဆင့် ၂ — v2.11.19 ရဲ့ အခြေအနေ
+## အဆင့် ၂ — လက်ရှိ v2.14.0 ရဲ့ အခြေအနေ (v2.11.19 က historical ဥပမာ)
 
-လက်ရှိ release က **v2.13.0** ဖြစ်ပါတယ်။ အဓိက အချက်တွေက ဒီလိုပါ။
+လက်ရှိ release က **v2.14.0** ဖြစ်ပါတယ်။ အဓိက အချက်တွေက ဒီလိုပါ။
 
-- **B4 certified** — acceptance contract scope အတွင်း အတည်ပြုထားပါတယ်။
-  scope-limited ဖြစ်လို့ language တစ်ခုလုံး ပြီးပြည့်စုံပြီလို့ မဆိုလိုပါ။
+- **B4 partial (Linux+Windows only; macOS pending)** — scope-limited ဖြစ်လို့ language တစ်ခုလုံး ပြီးပြည့်စုံပြီလို့ မဆိုလိုပါ။
 - **Rust reference CLI** — shipped CLI က Rust နဲ့ ရေးထားဆဲဖြစ်ပြီး
   `self_hosted=false` ဖြစ်ပါတယ်။
 - **parser/type/typed IR partial** — အခြေခံ အလုပ်လုပ်ပေမယ့်
   အပြည့်အစုံ မပြီးသေးပါ။
-- **binary asset 18 ခု** — အောက်ပါ platform တွေအတွက် publish လုပ်ထားပါတယ်။
+- **binary က Linux+Windows only** — per-archive SHA-256 checksum ပါ၊ macOS pending၊ release signature/manifest မဆိုထားပါ။
 
 | Platform | Architecture | ရနိုင်မှု |
 | --- | --- | --- |
 | Linux | x86_64 | ရပါတယ် |
-| macOS | ARM64 (Apple Silicon) | ရပါတယ် |
+| macOS | ARM64 (Apple Silicon) | pending — မရသေးပါ |
 | Windows | x86_64 | ရပါတယ် |
 | macOS | x64 (Intel) | မပါပါ |
 
@@ -114,7 +113,7 @@ say json({"version": "2.11.19", "lessons": check()})
 ## အဖြစ်များသော အမှားများ
 
 - **changelog မဖတ်ဘဲ upgrade လုပ်ခြင်း** — ပြောင်းလဲမှုတွေကို ကြိုမသိနိုင်ပါ။
-- **certified ဆိုတာ အကုန် ပြီးပြီ ထင်ခြင်း** — B4 က scope-limited ဖြစ်ပါတယ်။
+- **B4 ဆိုတာ အကုန် ပြီးပြီ ထင်ခြင်း** — B4 partial (Linux+Windows only; macOS pending)၊ scope-limited ဖြစ်ပါတယ်။
 - **Intel Mac အတွက် binary ရှာခြင်း** — macOS x64 မပါတာကို သတိထားပါ။
 - **backup မလုပ်ဘဲ upgrade လုပ်ခြင်း** — ပြဿနာ ဖြစ်ရင် ပြန်သွားဖို့ ခက်ပါတယ်။
 - **upgrade ပြီးရင် မစစ်ခြင်း** — ကိုယ့် program ကို ပြန် run ကြည့်ရပါမယ်။
@@ -130,11 +129,9 @@ say json({"version": "2.11.19", "lessons": check()})
 
 ## အကျဉ်းချုပ်
 
-- လက်ရှိ version က v2.13.0 ဖြစ်ပြီး B4 acceptance contract scope အတွင်း
-  certified ဖြစ်ပါတယ်။
+- လက်ရှိ version က v2.14.0 ဖြစ်ပြီး B4 partial (Linux+Windows only; macOS pending) ဖြစ်ပါတယ်။
 - shipped CLI က Rust reference ဖြစ်ပြီး `self_hosted=false` ပါ။
-- binary asset 18 ခု ရှိပြီး Linux x86_64, macOS ARM64, Windows x86_64
-  အတွက် ရပါတယ်။ macOS x64 မပါပါ။
+- binary က Linux+Windows only ရပြီး macOS pending ပါ။
 - stdlib, HTTP, SQLite, permissions တို့မှာ ကန့်သတ်ချက်တွေ ရှိဆဲဖြစ်လို့
   changelog ကို သေချာ ဖတ်ပြီး project စီစဉ်ပါ။
 - ဒီသင်ခန်းစာနဲ့ Zepa docs အခြေခံ လမ်းကြောင်း ပြီးဆုံးပါပြီ။

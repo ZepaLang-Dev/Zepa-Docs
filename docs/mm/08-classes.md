@@ -207,8 +207,8 @@ program က တိတ်တိတ်ဆိတ်ဆိတ် ပြီးတာ 
 
 [← Previous: 7. Modules](07-modules.md) · [Next: 9. Errors →](09-errors.md)
 
-> **Honesty note:** Zepa v2.13.0 က acceptance-contract scope အတွင်း B4
-> certified ပါ၊ parser၊ type inference (class case တချို့အပါ)၊ typed IR က
+> **Honesty note:** Zepa v2.14.0 က acceptance-contract scope အတွင်း B4 partial
+> (Linux+Windows only; macOS pending) ပါ၊ parser၊ type inference (class case တချို့အပါ)၊ typed IR က
 > partial ဖြစ်နေဆဲ၊ shipped CLI က Rust reference (`self_hosted=false`) ပါ။
 > မှန်တယ်ထင်တဲ့ class ပုံစံကို checker က reject လုပ်ရင် boundary တွေမှာ
 > annotate လုပ်ပါ။

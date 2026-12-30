@@ -4,7 +4,7 @@ A language is only as useful as the ready-made tools it gives you. In Zepa, thos
 "stdlib": built-in functions you can call without writing them yourself. This lesson explains what the stdlib is, how to read its catalog
 honestly, and how to use a few well-known entries well.
 
-> **Honesty note.** Zepa v2.13.0 is B4 acceptance-contract certified, and that certification is scope-limited: it covers the acceptance
+> **Honesty note.** Zepa v2.14.0 is B4 partial (Linux+Windows only; macOS pending), and that status is scope-limited: it covers the acceptance
 > contract that was tested, not every feature a reader might imagine. The shipped CLI is still the Rust reference implementation, with
 > `self_hosted=false`. The parser, type inference, and typed IR are partial. Read every claim in this lesson inside those limits.
 
@@ -27,7 +27,7 @@ By the end of this lesson you will be able to:
 | Catalog | The list that records each stdlib entry |
 | Docs index | The documentation's own list of entries |
 | Pending entry | Documented or discussed, not yet finally decided |
-| Scope-limited | Certified only for the tested contract, no wider |
+| Scope-limited | Proven only for the tested contract, no wider |
 
 ## Step 1: Why a Standard Library Exists
 
@@ -159,7 +159,7 @@ RUN
 - **Assuming `get` and `exists` are settled.** Their catalog entries are pending an owner decision, like `upper`.
 - **Depending on JSON layout.** Key order and spacing in printed JSON are not promised in this lesson.
 - **Inventing functions.** If a function is not in the known set for this lesson, do not assume Zepa has it.
-- **Forgetting scope.** B4 certification is scope-limited, the CLI is the Rust reference (`self_hosted=false`), and parser, type inference,
+- **Forgetting scope.** B4 status is partial (Linux+Windows only; macOS pending) and scope-limited, the CLI is the Rust reference (`self_hosted=false`), and parser, type inference,
   and typed IR work is partial.
 
 ## Exercises
@@ -173,6 +173,6 @@ RUN
 
 The stdlib is Zepa's built-in toolbox. Its catalog records 68 entries while the docs index lists 71, with `upper`, `get`, and `exists`
 pending an owner decision. You used `len()`, `upper()`, `starts_with()`, and `json()` with hand-traced output, inside the honest limits of
-v2.13.0: B4 scope-limited certification, Rust reference CLI, and partial parser, type inference, and typed IR.
+v2.14.0: B4 partial status (Linux+Windows only; macOS pending), Rust reference CLI, and partial parser, type inference, and typed IR.
 
 Next lesson: [15. HTTP, JSON, and SQLite](15-http-json-sqlite.md)

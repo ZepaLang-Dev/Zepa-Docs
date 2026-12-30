@@ -1,6 +1,6 @@
 # 1. Zepa သွင်းနည်း (Installing Zepa)
 
-> **Zepa v2.13.0 — B4 certified (acceptance-contract scope).** Shipped CLI က
+> **Zepa v2.14.0 — B4 partial (Linux+Windows only; macOS pending).** Shipped CLI က
 > Rust reference ဖြစ်နေဆဲ (`self_hosted=false`)၊ parser/type/typed IR က
 > partial ဖြစ်တယ်။ ဒီစာအုပ်က proven surface ကိုပဲ သင်ပြီး limitation ရှိရင်
 > ပွင့်ပွင့်လင်းလင်း ပြောမယ်။
@@ -32,19 +32,20 @@ source ကနေ build တဲ့အခါပဲ (route B)။
 ## 1.2 Route A — release binary download (အကြံပြုထား)
 
 1. Releases page ဖွင့်ပါ — <https://github.com/hidecard/zepa/releases>
-2. Latest release **v2.13.0** ဖွင့်ပါ။
+2. Latest release **v2.14.0** ဖွင့်ပါ။
 3. Platform အလိုက် archive download ပါ —
    - Linux x86_64
    - Windows x86_64
-   - macOS ARM64 (Apple silicon)
+   - macOS — pending for v2.14.0 (no macOS binary yet; use route B below)
 4. Archive ဖြည်ပါ။ `zepa` executable ပါမယ် (Windows မှာ `zepa.exe`)။
 5. Executable ကို `PATH` ထဲက folder တစ်ခုမှာ ထားပါ —
    - Linux/macOS: `~/.local/bin/zepa` (အဲ့ folder `PATH` ထဲ ရှိရမယ်)
    - Windows: `C:\zepa\` လို folder၊ user `Path` ထဲ ထည့်ပါ။
 6. Terminal **အသစ်** ဖွင့်ပြီး စစ်ပါ (1.4)။
 
-> **Honest status:** ရေးနေချိန်မှာ v2.13.0 release page ရှိပြီး Latest
-> ဖြစ်ပြီး native binary asset ၁၈ ခု publish ပြီး checksum/signature verify ပြီးပါ။
+> **Honest status:** v2.14.0 က Latest ဖြစ်ပြီး Linux+Windows binary တွေ
+> publish ထားပါတယ် (per-archive SHA-256 checksum ပါ၊ macOS binary မရှိသေးပါ —
+> macOS pending ဖြစ်ပြီး release signature/manifest မဆိုထားပါ)။
 > ကိုယ့် platform asset မရှိသေးရင် တခြားနေရာက binary မယူပါနဲ့ — route B
 > သုံးပါ သို့မဟုတ် နောက်မှ ပြန်စစ်ပါ။ SHA-256 checksum ပေးထားရင်
 > download ထားတာနဲ့ တိုက်စစ်ပါ။
@@ -81,7 +82,7 @@ zepa --version
 မျှော်လင့်ရတဲ့ output (build အလိုက် အနည်းငယ် ကွဲနိုင်တယ်) —
 
 ```text
-zepa 2.13.0
+zepa 2.14.0
 ```
 
 Version မြင်ရရင် command တွေ့ပြီး run တယ်။ Program execute လုပ်နိုင်ကြောင်း
@@ -141,7 +142,7 @@ Settings → Privacy & Security မှာ ခွင့်ပြုပါ သိ�
 (`ls`/`dir`)၊ extension `.zp` မှန်လား စစ်ပါ။
 
 **Version က စာအုပ်ထက် ဟောင်းနေတယ်။**
-ဒီစာအုပ်က v2.13.0 အတွက်ပါ။ အဟောင်းမှာ diagnostic/builtin အသစ်
+ဒီစာအုပ်က v2.14.0 အတွက်ပါ။ အဟောင်းမှာ diagnostic/builtin အသစ်
 မပါနိုင်ဘူး။ ပြန် download/build ပြီး `zepa --version` ပြန်စစ်ပါ။
 
 ## 1.7 လေ့ကျင့်ခန်း

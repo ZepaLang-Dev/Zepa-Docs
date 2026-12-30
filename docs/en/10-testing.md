@@ -121,10 +121,10 @@ Notice the pattern: for every boundary, test the value *on* it and the value
 
 ---
 
-> **Honesty footer — Zepa v2.13.0.** B4 certified within its
+> **Honesty footer — Zepa v2.14.0.** B4 partial (Linux+Windows only; macOS pending) within its
 > acceptance-contract scope only; parser, type checking, and typed IR are
 > still partial. The shipped CLI is the Rust reference implementation
-> (`self_hosted=false`), and native binary release assets are published and
-> checksum/signature-verified (18 assets). A
+> (`self_hosted=false`), and v2.14.0 Linux+Windows binaries are published with
+> per-archive SHA-256 checksums; macOS is pending. A
 > `zepa check --json` schema v1 is prepared; do not treat it as a shipped,
 > stable interface yet.

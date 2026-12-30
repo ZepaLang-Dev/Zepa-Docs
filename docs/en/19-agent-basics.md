@@ -23,7 +23,7 @@ const tools = new ToolRegistry({ grants: ["pure:"] });
 tools.define({ name: "summarize", inputSchema: { text: "string" }, permission: "pure", handler: ({text}) => text.slice(0, 20) });
 console.log(await tools.call("summarize", { text: "hello agent" }));
 ```
-Check the import path in the SDK README for your version before copying.
+Published SDKs are v0.2.0 (repo version 0.3.0 is not yet published), so the install commands above pin 0.2.0. Check the import path in the SDK README for your version before copying.
 
 ## Honest limits
 The registry is not an OS sandbox. Native `[permissions]` enforcement in zepa.toml is a separate increment. Keep handlers small and grants narrow.

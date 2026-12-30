@@ -17,7 +17,7 @@ go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.2.0
 ```
 
 ## သတိ
-Registry က OS sandbox မဟုတ်ပါ။ Grant ကျဉ်းကျဉ်းပဲ ပေးပါ။
+Published SDK က v0.2.0 ပါ (repo version 0.3.0 publish မလုပ်ရသေး)၊ ဒါကြောင့် install command တွေမှာ 0.2.0 pin ထားပါတယ်။ Registry က OS sandbox မဟုတ်ပါ။ Grant ကျဉ်းကျဉ်းပဲ ပေးပါ။
 
 ## လေ့ကျင့်ရန်
 Pure tool တစ်ခု ထပ်ထည့်ပြီး audit ဖတ်ပါ။

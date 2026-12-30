@@ -67,7 +67,7 @@ Output:
 pass
 ```
 
-ပထမဆုံး မှန်တဲ့ condition က အနိုင်ရပြီး ကျန်တာ ကျော်သွားတယ်။ `elif` chain က v2.13.0 မှာ အလုပ်လုပ်တယ်၊ v2.13.0 မှာ nested ပုံစံ သုံးပါ။
+ပထမဆုံး မှန်တဲ့ condition က အနိုင်ရပြီး ကျန်တာ ကျော်သွားတယ်။ `elif` chain က v2.13.0 ကတည်းက အလုပ်လုပ်တယ်၊ version အဟောင်းမှာ nested ပုံစံ သုံးပါ။
 
 Logic စကားလုံးတွေနဲ့ `if` တစ်ခုက နှစ်ခု တစ်ပြိုင်နက် စစ်နိုင်တယ် —
 
@@ -191,7 +191,7 @@ loop ကို ရပ်တယ်။
 - **အဆုံးမရှိ `while`:** အတွင်းက ဘာမှ condition ကို မပြောင်းရင် loop
   ဘယ်တော့မှ မဆုံးဘူး။
 - **တီထွင်ထားတဲ့ keyword:** `match`၊ string interpolation မရှိဘူး။
-  `elif` က v2.13.0 လိုတယ်၊ v2.13.0 မှာ `if` nest လုပ်ပါ။
+  `elif` က v2.13.0 သို့မဟုတ် နောက်ပိုင်း လိုတယ်၊ version အဟောင်းမှာ `if` nest လုပ်ပါ။
 
 ## 6.6 လေ့ကျင့်ခန်း
 
@@ -225,7 +225,7 @@ Hint: `range(10)` ကို loop လုပ်ပြီး 1 ပေါင်း�
 
 [← Previous: 5. Types](05-types.md) · [Next: 7. Modules →](07-modules.md)
 
-> **Honesty note:** Zepa v2.13.0 က acceptance-contract scope အတွင်း B4
-> certified ပါ၊ parser၊ type inference၊ typed IR က partial ဖြစ်နေဆဲ၊
+> **Honesty note:** Zepa v2.14.0 က acceptance-contract scope အတွင်း B4 partial
+> (Linux+Windows only; macOS pending) ပါ၊ parser၊ type inference၊ typed IR က partial ဖြစ်နေဆဲ၊
 > shipped CLI က Rust reference (`self_hosted=false`) ပါ။ ဒီမှာ မပြထားတဲ့
 > `elif` က v2.13.0 မှာ ပါပြီး၊ ကျန် syntax စစ်ပါ။
