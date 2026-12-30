@@ -13,13 +13,13 @@
 <h2>Phases</h2>
 <table><tr><th>Phase</th><th>Scope</th></tr>
 <tr><td><strong>0.1.0 MVP</strong></td><td>http_serve minimal + static, SQLite, Shape/Action/Screen blog end-to-end, session + CSRF, argon2id, safe-add migrations, new/dev/check/test, single binary</td></tr>
-<tr><td><strong>0.2</strong></td><td>Auto API polish, admin basic+, Vite dev/HMR, Inertia adapter verified</td></tr>
+<tr><td><strong>0.2.0 (live)</strong></td><td>Auto API polish, admin basic+, Vite dev/HMR, Inertia adapter verified</td></tr>
 <tr><td><strong>0.3</strong></td><td>Postgres driver (after tcp), admin filter/order/pagination, migration rename/review, legacy <code>{{key}}</code> removal</td></tr></table>
 <h2>Pending today</h2>
 <ul>
-<li><code>http_serve</code> builtin — dispatch + static-decision core is test-passed, runnable server is not here yet</li>
+<li><code>http_serve</code> builtin — on master for v2.15, not in v2.14; dispatch + static-decision core is test-passed, runnable server is not here yet</li>
 <li>argon2id/bcrypt builtin — ship gate blocks SHA-256 until then</li>
-<li>Registry <code>web</code> 0.2.0 re-pack; index signing (checksum-only today)</li>
+<li>Registry <code>web</code> 0.2.0 live (registry 79); index signing (checksum-only today)</li>
 <li>Inertia adapter npm verification; SSR</li>
 <li>Postgres/MySQL/MongoDB/Redis network drivers (tcp builtin)</li>
 <li>Session-id CSPRNG builtin</li></ul>
