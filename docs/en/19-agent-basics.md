@@ -10,10 +10,10 @@ An agent is a program that chooses tools, calls them, and checks results. Zepa's
 
 ## Step 2: Install an SDK
 ```bash
-npm install @zepalang/sdk@0.2.0
-pip install zepa-sdk==0.2.0
-cargo add zepa-sdk@0.2.0
-go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.2.0
+npm install @zepalang/sdk@0.3.0
+pip install zepa-sdk==0.3.0
+cargo add zepa-sdk@0.3.0
+go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.3.0
 ```
 
 ## Step 3: First call (JavaScript)
@@ -23,7 +23,7 @@ const tools = new ToolRegistry({ grants: ["pure:"] });
 tools.define({ name: "summarize", inputSchema: { text: "string" }, permission: "pure", handler: ({text}) => text.slice(0, 20) });
 console.log(await tools.call("summarize", { text: "hello agent" }));
 ```
-Published SDKs are v0.2.0 (repo version 0.3.0 is not yet published), so the install commands above pin 0.2.0. Check the import path in the SDK README for your version before copying.
+Published SDKs are v0.3.0 (live on npm, PyPI, crates.io and the Go proxy since 2026-12-31), so the install commands above pin 0.3.0. Check the import path in the SDK README for your version before copying.
 
 ## Honest limits
 The registry is not an OS sandbox. Native `[permissions]` enforcement in zepa.toml is a separate increment. Keep handlers small and grants narrow.

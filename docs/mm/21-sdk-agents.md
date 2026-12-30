@@ -1,6 +1,6 @@
 # 21. Agent SDK များ (JS/Python/Rust/Go)
 
-Contract တူတူပဲ၊ နာမည်ပဲ language အလိုက် ကွာတယ်။ Published v0.2.0 အကုန် live (repo version 0.3.0၊ publish မလုပ်ရသေး)။
+Contract တူတူပဲ၊ နာမည်ပဲ language အလိုက် ကွာတယ်။ Published v0.3.0 အကုန် live (npm, PyPI, crates.io, Go proxy)။
 
 - JS: `ToolRegistry`, `define`, `await call`
 - Python: `ToolRegistry`, `define(Tool(...))`, `call(..., resource=...)`

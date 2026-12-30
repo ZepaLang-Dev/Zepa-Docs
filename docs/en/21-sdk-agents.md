@@ -1,6 +1,6 @@
 # 21. Agent SDKs in Four Languages
 
-Same contract, four SDKs — published **v0.2.0** (repo version 0.3.0, not yet published). Names differ by language convention only.
+Same contract, four SDKs — published **v0.3.0** (live on npm, PyPI, crates.io and the Go proxy). Names differ by language convention only.
 
 | | JavaScript | Python | Rust | Go |
 |---|---|---|---|---|

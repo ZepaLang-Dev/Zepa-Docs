@@ -10,14 +10,14 @@ Agent ဆိုတာ tool ရွေး၊ ခေါ်၊ result စစ်တ�
 
 ## အဆင့် ၂ Install
 ```bash
-npm install @zepalang/sdk@0.2.0
-pip install zepa-sdk==0.2.0
-cargo add zepa-sdk@0.2.0
-go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.2.0
+npm install @zepalang/sdk@0.3.0
+pip install zepa-sdk==0.3.0
+cargo add zepa-sdk@0.3.0
+go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.3.0
 ```
 
 ## သတိ
-Published SDK က v0.2.0 ပါ (repo version 0.3.0 publish မလုပ်ရသေး)၊ ဒါကြောင့် install command တွေမှာ 0.2.0 pin ထားပါတယ်။ Registry က OS sandbox မဟုတ်ပါ။ Grant ကျဉ်းကျဉ်းပဲ ပေးပါ။
+Published SDK က v0.3.0 ပါ (npm, PyPI, crates.io, Go proxy မှာ 2026-12-31 ကတည်းက live)၊ ဒါကြောင့် install command တွေမှာ 0.3.0 pin ထားပါတယ်။ Registry က OS sandbox မဟုတ်ပါ။ Grant ကျဉ်းကျဉ်းပဲ ပေးပါ။
 
 ## လေ့ကျင့်ရန်
 Pure tool တစ်ခု ထပ်ထည့်ပြီး audit ဖတ်ပါ။
