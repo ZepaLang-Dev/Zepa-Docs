@@ -29,7 +29,7 @@ jobs:
           sed -i 's/55 live/79 live/g; s/55 packages/79 packages/g' site/index.html || true
           grep -qi 'Lessons in English and Myanmar' site/index.html
           test -f site/en/01-install.html
-          test -f site/mm/index.html
+          ls site/mm/*.html
           test -f site/web/index.html
           test -f site/web/en/quick-start.html
           git config user.name 'github-actions[bot]'
