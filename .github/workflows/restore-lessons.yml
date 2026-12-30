@@ -26,13 +26,12 @@ jobs:
           rmdir site/my || true
           cp -r site/assets site/web/assets
           git show f32dce86a862400e193b75eb247b70134c356ccf:site/index.html > site/index.html
-          git show f32dce86a862400e193b75eb247b70134c356ccf:site/en/index.html > site/en/index.html
           sed -i 's/55 live/79 live/g; s/55 packages/79 packages/g' site/index.html || true
           grep -qi 'Lessons in English and Myanmar' site/index.html
-          test -f site/en/index.html
+          test -f site/en/01-hello-world.html
           test -f site/mm/index.html
           test -f site/web/index.html
-          test -f site/web/en/getting-started.html
+          test -f site/web/en/quick-start.html
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
