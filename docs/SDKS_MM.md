@@ -14,8 +14,7 @@ SDK လေးခုလုံး **0.3.0** publish ပြီးပြီ (2026-12
 | Rust | `cargo add zepa-sdk` | 0.3.0 |
 | Go | `go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.3.0` | v0.3.0 tag |
 
-VS Code extension: Marketplace မှာ **0.3.0**; repo က 0.3.1,
-publish ကျန်သေးတယ်။
+VS Code extension: Marketplace မှာ **0.3.1** live (2026-12-31)။
 
 Announcement: https://github.com/hidecard/zepa/discussions/36
 

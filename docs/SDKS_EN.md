@@ -13,8 +13,7 @@ All four SDKs are published at **0.3.0** (2026-12-31):
 | Rust | `cargo add zepa-sdk` | 0.3.0 |
 | Go | `go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.3.0` | v0.3.0 tag |
 
-VS Code extension: **0.3.0** on the Marketplace; repo is at
-0.3.1, publish pending.
+VS Code extension: **0.3.1** live on the Marketplace (2026-12-31).
 
 Announcement: https://github.com/hidecard/zepa/discussions/36
 
