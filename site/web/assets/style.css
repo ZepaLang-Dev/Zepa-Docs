@@ -159,3 +159,11 @@ footer{color:var(--mut);text-align:center;padding:2.2rem 1rem;border-top:1px sol
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.card,aside.side{transition:none}
 }
+
+/* sidebar offset fix 2027-01-01: sidebar/toc pin below the fixed-height
+   header (top = header height), never under/over it; clip keeps sticky alive */
+html,body{overflow-x:hidden;overflow-x:clip}
+aside.side,aside.toc-rail{top:var(--header-h);height:calc(100vh - var(--header-h));height:calc(100dvh - var(--header-h))}
+@media(max-width:860px){
+ aside.side{inset:var(--header-h) auto 0 0;height:calc(100vh - var(--header-h));height:calc(100dvh - var(--header-h))}
+}

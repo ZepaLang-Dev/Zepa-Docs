@@ -183,7 +183,7 @@ html[data-theme=dark] .filters button.on{color:#14101f}
 @media(max-width:640px){.bar-row{grid-template-columns:110px 1fr 52px}}
 
 /* responsive fix 2026-12-25 */
-html,body{overflow-x:hidden;max-width:100%}
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 img,svg,video{max-width:100%}
 .hero>*,.features>*,.cards>*,.eco>*,footer.site .cols>*,.layout>*,main.doc{min-width:0}
 .window,.codeblock{max-width:100%;min-width:0}
@@ -287,6 +287,16 @@ html[data-theme=dark] .feature .ic svg[fill="none"]{stroke:#c4b5fd}
  .hero{padding-left:14px;padding-right:14px}
  .section{padding-left:14px;padding-right:14px}
  main.doc{padding-left:14px;padding-right:14px}
+}
+
+/* sidebar offset fix 2027-01-01: sidebar/toc pin below the fixed-height
+   header (top = header height), never under/over it; clip keeps sticky alive */
+html,body{overflow-x:hidden;overflow-x:clip}
+aside.side,aside.toc{top:var(--header);height:calc(100vh - var(--header));height:calc(100dvh - var(--header))}
+@media(max-width:900px){
+ aside.side{top:var(--header);height:calc(100vh - var(--header));height:calc(100dvh - var(--header))}
+ aside.landing-nav{top:var(--header)}
+ .scrim{inset:var(--header) 0 0}
 }
 </style>
 </head>
