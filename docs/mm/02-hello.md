@@ -1,6 +1,6 @@
 # 2. Hello, Zepa
 
-> **Zepa v2.14.0 — B4 partial (Linux+Windows only; macOS pending).** Shipped CLI က
+> **Zepa v2.15.0 — B4 partial (Linux+Windows only; macOS pending).** Shipped CLI က
 > Rust reference (`self_hosted=false`)၊ parser/type/typed IR partial။
 
 ဒီအခန်းမှာ ပထမ program တွေ ရေးမယ်၊ run မယ်၊ ဖျက်မယ်၊ ပြင်မယ်။

@@ -28,16 +28,9 @@ Language repo: [hidecard/zepa](https://github.com/hidecard/zepa)
 
 ## အခြေအနေ
 
-အခြေအနေ အမှန် (2026-12-31): Zepa **v2.14.0** က Latest ပါ
-(Linux + Windows binary; macOS ကျန်သေး; `self_hosted=false`;
-B4 က Linux + Windows partial ပဲ)။ `http_serve` က master မှာ
-v2.15 အတွက် ရှိပြီး v2.14 ထဲ **မပါ**ပါ။ Registry live:
-**79 packages**, `web` **0.2.0**, ကျန်တာ 0.1.0, signing
-ကျန်သေး (checksum-only)။ Zepa Web dispatch core က v2.14 ထဲ
-ပါတယ်; argon2id ကျန်သေး (အခု iterated SHA-256); SQLite
-တကယ် run ရပြီး postgres/mysql/redis/mongodb က
-builder/protocol-ready အဆင့်၊ TCP driver လိုသေးတယ်;
-Inertia adapter verification ကျန်သေးတယ်။
+အခြေအနေ အမှန် (2027-01-02): Zepa **v2.15.0** က Latest ပါ (Linux + Windows binary; macOS ကျန်သေး; `self_hosted=false`; B4 က Linux + Windows partial ပဲ)။ `http_serve` က v2.15.0 ထဲ ပါလာပြီ (dev server, sequential, TLS မပါ)။ Registry live: **79 packages**, `web` **0.3.0** နဲ့ `auth` **0.2.0** (နှစ်ခုလုံး Zepa >=2.15.0 လို; argon2id, legacy iterated-SHA-256 hash က login မှာ upgrade ဖြစ်), ကျန်တာ 0.1.0, signing ကျန်သေး (checksum-only)။ SQLite တကယ် run ရပြီး postgres/mysql/redis/mongodb က builder/protocol-ready အဆင့်၊ TCP driver လိုသေးတယ်; Inertia adapter verification ကျန်သေးတယ်။
+
+**Seed-built release (အမှန်၊ 2027-01-02):** v2.15.0 နောက်ပိုင်း master က release workflow က shipped binary ကို seed ကနေ build တယ် (seed1 Python-host bootstrap၊ seed2 Zepa-compiled shipped binary၊ seed3 fixpoint check; release build မှာ cargo မပါ၊ Rust fallback တိတ်တိတ်မရှိ)၊ Rust reference နဲ့ 73-case seed CLI parity gate က စောင့်ကြည့်တယ်။ CI #1480 က 16 passed / 0 failed / 1 skipped၊ Windows seed parity ပါတယ်; Linux parity က 41 exact match / 32 declared divergence / 0 failed။ `self_hosted=false` အတိုင်းပဲ: v2.15.0 ကိုယ်တိုင်က Rust reference build ဖြစ်ပြီး flip က ပထမဆုံး seed-built tag release နဲ့ Linux/Windows/macOS downloaded-asset smoke ကို စောင့်ရမယ် (macOS seed leg မပြေးရသေး)။ Declared divergence တွေ ကျန်သေးတယ်၊ seed `check <file>` က frontend-only ဖြစ်တာအပါအဝင်။
 
 ## ဆက်စပ်တာ
 
@@ -46,9 +39,9 @@ Inertia adapter verification ကျန်သေးတယ်။
 - Zepa Web docs repo: [ZepaLang-Dev/zepa-web-docs](https://github.com/ZepaLang-Dev/zepa-web-docs)
   (live: https://zepalang-dev.github.io/zepa-web-docs/site/)
 - Playground: [Zepa Studio](https://zepalang-dev.github.io/zepa-studio/)
-  (mirror entry 88 ခု, WASM v2.14.0 pin)
+  (registry entry 88 ခု (79 packages, `web` 0.3.0, `auth` 0.2.0), example 18 ခု, WASM v2.14.0 pin)
 - Agent Skills + MCP: [ZepaLang-Dev/zepa-skills](https://github.com/ZepaLang-Dev/zepa-skills)
-  (v0.2.0)
+  (v0.3.1)
 - Org: [ZepaLang-Dev](https://github.com/ZepaLang-Dev)
 
 ## AI agents

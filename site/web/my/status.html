@@ -13,13 +13,13 @@
 <h2>Phase တွေ</h2>
 <table><tr><th>Phase</th><th>Scope</th></tr>
 <tr><td><strong>0.1.0 MVP</strong></td><td>http_serve minimal + static၊ SQLite၊ Shape/Action/Screen blog အစဆုံး၊ session + CSRF၊ argon2id၊ safe-add migration၊ new/dev/check/test၊ single binary</td></tr>
-<tr><td><strong>0.2.0 (live)</strong></td><td>Auto API polish၊ admin basic+၊ Vite dev/HMR၊ Inertia adapter verified</td></tr>
-<tr><td><strong>0.3</strong></td><td>Postgres driver (tcp နောက်)၊ admin filter/order/pagination၊ migration rename/review၊ legacy <code>{{key}}</code> ဖျက်</td></tr></table>
+<tr><td><strong>0.2.0</strong></td><td>Auto API polish၊ admin basic+၊ Vite dev/HMR၊ Inertia adapter verified</td></tr>
+<tr><td><strong>0.3.0 (live)</strong></td><td> argon2id + Inertia completion (Zepa >=2.15.0 လို); ကျန်သေး: Postgres driver (tcp နောက်), admin filter/order/pagination, migration rename/review, legacy `{{key}}` ဖျက်</td></tr></table>
 <h2>အခု ကျန်တာ</h2>
 <ul>
-<li><code>http_serve</code> builtin — master မှာ v2.15 အတွက်၊ v2.14 မှာ မပါ; dispatch + static-decision core test-pass၊ runnable server မရောက်သေး</li>
-<li>argon2id/bcrypt builtin — အဲဒီအထိ ship gate က SHA-256 ကို ပိတ်ထား</li>
-<li>Registry <code>web</code> 0.2.0 live (registry 79); index signing (အခု checksum-only)</li>
+<li>`http_serve` builtin — Zepa v2.15.0 ထဲ ပါလာပြီ (dev server, sequential, TLS မပါ); production hardening/TLS ကျန်သေး</li>
+<li>argon2id — web 0.3.0 / auth 0.2.0 ထဲ ပါလာပြီ (legacy iterated-SHA-256 hash က login မှာ upgrade ဖြစ်; ship gate က weak hashing ကို block)</li>
+<li>Registry `web` 0.3.0 / `auth` 0.2.0 live (registry 79, Zepa >=2.15.0 လို); index signing ကျန်သေး (အခု checksum-only)</li>
 <li>Inertia adapter npm verification; SSR</li>
 <li>Postgres/MySQL/MongoDB/Redis network driver (tcp builtin)</li>
 <li>Session-id CSPRNG builtin</li></ul>

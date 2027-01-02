@@ -56,7 +56,7 @@ zepa info web       # version, checksum, permissions</pre>
 <tr><td>Zepa language</td><td>v2.14.0</td><td>Released, Linux/Windows/macOS assets</td></tr>
 <tr><td>Registry <code>web</code> package</td><td>0.2.0</td><td>Live (registry 79)</td></tr>
 <tr><td>Design</td><td>v2.3 freeze</td><td>No new surfaces until http_serve (on master for v2.15, not in v2.14) + argon2id + blog MVP</td></tr></table>
-<div class="callout">Scaffold pins only live versions. Generated projects pin <code>web = "0.2.0"</code> (registry 79).</div>
+<div class="callout">Scaffold pins only live versions. Generated projects pin <code>web = "0.3.0"</code> (registry 79).</div>
 ""","""
 <p class="lead">Zepa Web က official <code>web</code> package အဖြစ် registry မှာရော၊ သီးသန့် framework repo အဖြစ်ပါ ရှိတယ်။</p>
 <h2>Registry package</h2>
@@ -71,7 +71,7 @@ zepa info web       # version, checksum, permission</pre>
 <tr><td>Zepa language</td><td>v2.14.0</td><td>Released၊ Linux/Windows/macOS asset</td></tr>
 <tr><td>Registry <code>web</code> package</td><td>0.2.0</td><td>Live (registry 79)</td></tr>
 <tr><td>Design</td><td>v2.3 freeze</td><td>http_serve + argon2id + blog MVP မပြီးမချင်း surface အသစ် မထည့်</td></tr></table>
-<div class="callout">Scaffold က live version ပဲ pin လုပ်တယ်။ project တွေက <code>web = "0.2.0"</code> pin ထားတယ် (registry 79)။</div>
+<div class="callout">Scaffold က live version ပဲ pin လုပ်တယ်။ project တွေက <code>web = "0.3.0"</code> pin ထားတယ် (registry 79)။</div>
 """),
 ("first-app","Get started","စတင်ရန်","Your first app","ပထမဆုံး app","""
 <p class="lead">One feature folder, one entry file, no magic discovery. Start small; split only when it hurts.</p>
@@ -571,18 +571,18 @@ POST   /api/v1/posts/:id:int/publish   # custom action [token]</pre>
 <h2>Phases</h2>
 <table><tr><th>Phase</th><th>Scope</th></tr>
 <tr><td><strong>0.1.0 MVP</strong></td><td>http_serve minimal + static, SQLite, Shape/Action/Screen blog end-to-end, session + CSRF, argon2id, safe-add migrations, new/dev/check/test, single binary</td></tr>
-<tr><td><strong>0.2.0 (live)</strong></td><td>Auto API polish, admin basic+, Vite dev/HMR, Inertia adapter verified</td></tr>
-<tr><td><strong>0.3</strong></td><td>Postgres driver (after tcp), admin filter/order/pagination, migration rename/review, legacy <code>{{key}}</code> removal</td></tr></table>
+<tr><td><strong>0.2.0</strong></td><td>Auto API polish, admin basic+, Vite dev/HMR, Inertia adapter verified</td></tr>
+<tr><td>**0.3.0 (live)**</td><td> argon2id + Inertia completion (needs Zepa >=2.15.0); still pending: Postgres driver (after tcp), admin filter/order/pagination, migration rename/review, legacy `{{key}}` removal</td></tr></table>
 <h2>Pending today</h2>
 <ul>
-<li><code>http_serve</code> builtin — on master for v2.15, not in v2.14; dispatch + static-decision core is test-passed, runnable server is not here yet</li>
-<li>argon2id/bcrypt builtin — ship gate blocks SHA-256 until then</li>
-<li>Registry <code>web</code> 0.2.0 live (registry 79); index signing (checksum-only today)</li>
+<li>`http_serve` builtin — shipped in Zepa v2.15.0 (dev server, sequential, no TLS); production hardening/TLS still pending</li>
+<li>argon2id — shipped in web 0.3.0 / auth 0.2.0 (legacy iterated-SHA-256 hashes upgrade on login; ship gate blocks weak hashing)</li>
+<li>Registry `web` 0.3.0 / `auth` 0.2.0 live (registry 79, need Zepa >=2.15.0); index signing pending (checksum-only today)</li>
 <li>Inertia adapter npm verification; SSR</li>
 <li>Postgres/MySQL/MongoDB/Redis network drivers (tcp builtin)</li>
 <li>Session-id CSPRNG builtin</li></ul>
 <h2>Freeze rule</h2>
-<p>No new surfaces until, in order: http_serve + static + clean-machine curl test → argon2id → blog MVP end-to-end → Inertia verification → then announce. Scope discipline is a feature.</p>
+<p>`http_serve` (Zepa v2.15.0) and argon2id (web 0.3.0) have shipped; no new surfaces until, in order: blog MVP end-to-end → Inertia adapter verification → then announce. Scope discipline is a feature.</p>
 <h2>Full documents</h2>
 <ul>
 <li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-FINAL-DETAILED.md">Full flow (EN)</a> · <a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-FINAL-DETAILED_MM.md">အပြည့်အစုံ (MM)</a></li>
@@ -594,13 +594,13 @@ POST   /api/v1/posts/:id:int/publish   # custom action [token]</pre>
 <h2>Phase တွေ</h2>
 <table><tr><th>Phase</th><th>Scope</th></tr>
 <tr><td><strong>0.1.0 MVP</strong></td><td>http_serve minimal + static၊ SQLite၊ Shape/Action/Screen blog အစဆုံး၊ session + CSRF၊ argon2id၊ safe-add migration၊ new/dev/check/test၊ single binary</td></tr>
-<tr><td><strong>0.2.0 (live)</strong></td><td>Auto API polish၊ admin basic+၊ Vite dev/HMR၊ Inertia adapter verified</td></tr>
-<tr><td><strong>0.3</strong></td><td>Postgres driver (tcp နောက်)၊ admin filter/order/pagination၊ migration rename/review၊ legacy <code>{{key}}</code> ဖျက်</td></tr></table>
+<tr><td><strong>0.2.0</strong></td><td>Auto API polish၊ admin basic+၊ Vite dev/HMR၊ Inertia adapter verified</td></tr>
+<tr><td>**0.3.0 (live)**</td><td> argon2id + Inertia completion (Zepa >=2.15.0 လို); ကျန်သေး: Postgres driver (tcp နောက်), admin filter/order/pagination, migration rename/review, legacy `{{key}}` ဖျက်</td></tr></table>
 <h2>အခု ကျန်တာ</h2>
 <ul>
 <li><code>http_serve</code> builtin — on master for v2.15, not in v2.14; dispatch + static-decision core test-pass၊ runnable server မရောက်သေး</li>
-<li>argon2id/bcrypt builtin — အဲဒီအထိ ship gate က SHA-256 ကို ပိတ်ထား</li>
-<li>Registry <code>web</code> 0.2.0 live (registry 79); index signing (အခု checksum-only)</li>
+<li>argon2id — web 0.3.0 / auth 0.2.0 ထဲ ပါလာပြီ (legacy iterated-SHA-256 hash က login မှာ upgrade ဖြစ်; ship gate က weak hashing ကို block)</li>
+<li>Registry `web` 0.3.0 / `auth` 0.2.0 live (registry 79, Zepa >=2.15.0 လို); index signing ကျန်သေး (အခု checksum-only)</li>
 <li>Inertia adapter npm verification; SSR</li>
 <li>Postgres/MySQL/MongoDB/Redis network driver (tcp builtin)</li>
 <li>Session-id CSPRNG builtin</li></ul>

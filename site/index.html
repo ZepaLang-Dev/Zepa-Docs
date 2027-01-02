@@ -320,6 +320,7 @@ aside.side,aside.toc{top:var(--header);height:calc(100vh - var(--header));height
 <div class="btns"><a class="btn" href="en/01-install.html">Start learning →</a>
 <a class="btn ghost" href="https://github.com/ZepaLang-Dev/zepa-samples">View samples</a></div>
 <p class="meta">v2.15.0 · B4 partial (Linux+Windows only; macOS pending) · Registry 79 packages (web 0.3.0, auth 0.2.0, signing pending) · English + Myanmar</p>
+<p><strong>Seed-built release (honest, 2027-01-02):</strong> after v2.15.0, the release workflow on master builds the shipped binary from seed (seed1 Python-host bootstrap, seed2 Zepa-compiled shipped binary, seed3 fixpoint check; no cargo in the release build, no silent Rust fallback), gated by a 73-case seed CLI parity gate against the Rust reference. CI #1480 passed 16/0 with 1 skipped, including Windows seed parity; Linux parity is 41 exact match / 32 declared divergences / 0 failed. <code>self_hosted=false</code> still stands: v2.15.0 itself is the Rust reference build, and the flip waits for the first seed-built tag release plus downloaded-asset smoke on Linux, Windows and macOS (the macOS seed leg has not run yet). Declared divergences remain, including seed <code>check <file></code> being frontend-only.</p>
 </div>
 <div class="window" aria-label="Zepa code example">
 <div class="bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span class="fname">hello.zp</span></div>

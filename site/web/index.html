@@ -94,7 +94,7 @@ route POST "/api/v1/posts/:id:int/publish" -&gt; publish_api  guard [token]
 <tr><td><code>zepa web test</code></td><td>Test client, no server needed</td></tr>
 <tr><td><code>zepa web ship</code></td><td>Single binary, gated</td></tr></table></section>
 
-<section id="status"><h2>Status &amp; limits</h2><p>Roadmap: 0.1.0 MVP SQLite + blog end-to-end; 0.2 auto API + admin (registry <code>web</code> 0.3.0 live, <code>auth</code> 0.2.0); 0.3 Postgres driver. Shipped: <code>http_serve</code> in v2.15 (dev server, sequential, no TLS), argon2id in web 0.3.0 / auth 0.2.0 (legacy iterated SHA-256 hashes upgrade on login; ship gate blocks it), registry signing, Inertia adapter verification, SSR.</p></section>
+<section id="status"><h2>Status &amp; limits</h2><p>Roadmap: 0.1.0 MVP SQLite + blog end-to-end; 0.2 auto API + admin; 0.3.0 argon2id + Inertia completion (registry `web` 0.3.0 live, `auth` 0.2.0, both need Zepa >=2.15.0). Shipped: `http_serve` in Zepa v2.15.0 (dev server, sequential, no TLS) and argon2id in web 0.3.0 / auth 0.2.0 (legacy iterated-SHA-256 hashes upgrade on login; ship gate blocks weak hashing). Pending today: Postgres/MySQL/MongoDB/Redis drivers, registry signing, Inertia adapter verification, SSR.</p></section>
 
 <section id="more"><h2>Full documents</h2><ul>
 <li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-FINAL-DETAILED.md">Full flow (EN)</a></li>

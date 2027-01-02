@@ -1,6 +1,6 @@
 # 2. Hello, Zepa
 
-> **Zepa v2.14.0 — B4 partial (Linux+Windows only; macOS pending).** Shipped CLI is
+> **Zepa v2.15.0 — B4 partial (Linux+Windows only; macOS pending).** Shipped CLI is
 > the Rust reference (`self_hosted=false`); parser/type/typed IR partial.
 
 In this chapter you will write, run, break, and fix your first programs, and
