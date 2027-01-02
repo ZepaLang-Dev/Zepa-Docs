@@ -1,6 +1,6 @@
 # 3. Variables and Values
 
-> **Zepa v2.15.0 — B4 partial (Linux+Windows only; macOS pending).** Shipped CLI က
+> **Zepa v2.15.0 — B4 partial (Linux+Windows+macOS arm64).** Shipped CLI က
 > Rust reference (`self_hosted=false`)၊ parser/type/typed IR partial။
 
 Program တွေက *value* တွေနဲ့ တွက်ပြီး *name* တွေအောက်မှာ မှတ်တယ်။

@@ -124,7 +124,7 @@ assets များ publish ပြီး verify ပြီးဖြစ်သေ�
 
 ---
 
-> **ရိုးသားမှု footer — Zepa v2.15.0.** B4 partial (Linux+Windows only; macOS pending) သည် acceptance-contract
+> **ရိုးသားမှု footer — Zepa v2.15.0.** B4 partial (Linux+Windows+macOS arm64) သည် acceptance-contract
 > scope အတွင်းသာ ဖြစ်သည်။ Parser၊ type checking နှင့် typed IR တို့ partial
 > ဖြစ်နေဆဲ။ Shipped CLI သည် Rust reference implementation
 > (`self_hosted=false`) ဖြစ်ပြီး native binary release assets များ verification

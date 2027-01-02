@@ -1,6 +1,6 @@
 # 2. Hello, Zepa
 
-> **Zepa v2.15.0 — B4 partial (Linux+Windows only; macOS pending).** Shipped CLI က
+> **Zepa v2.15.0 — B4 partial (Linux+Windows+macOS arm64).** Shipped CLI က
 > Rust reference (`self_hosted=false`)၊ parser/type/typed IR partial။
 
 ဒီအခန်းမှာ ပထမ program တွေ ရေးမယ်၊ run မယ်၊ ဖျက်မယ်၊ ပြင်မယ်။
@@ -43,7 +43,7 @@ say 42
 say 2 + 3 * 4
 say true
 say [1, 2, 3]
-say {"name": "Zepa", "version": "2.14.0"}
+say {"name": "Zepa", "version": "2.15.0"}
 ```
 
 Output —
@@ -53,7 +53,7 @@ Output —
 14
 true
 [1, 2, 3]
-{"name": "Zepa", "version": "2.14.0"}
+{"name": "Zepa", "version": "2.15.0"}
 ```
 
 သတိထားစရာ —

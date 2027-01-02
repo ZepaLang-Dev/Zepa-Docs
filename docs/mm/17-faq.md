@@ -29,7 +29,7 @@ Zepa ကို စသင်တဲ့သူတွေ မေးလေ့ရှိ�
 
 ## မေးခွန်း ၁ — လက်ရှိ version က ဘာလဲ၊ ဘယ်လောက် ရင့်ကျက်ပြီလဲ
 
-လက်ရှိ version က **v2.15.0** ဖြစ်ပါတယ်။ B4 partial (Linux+Windows only; macOS pending)
+လက်ရှိ version က **v2.15.0** ဖြစ်ပါတယ်။ B4 partial (Linux+Windows+macOS arm64)
 ဖြစ်ပြီး scope-limited ဖြစ်ပါတယ် — ဆိုလိုတာက
 သတ်မှတ်ထားတဲ့ acceptance contract နယ်ပယ်အတွင်းသာ အတည်ပြုထားတာ ဖြစ်ပြီး
 language တစ်ခုလုံး ပြီးပြည့်စုံပြီလို့ မဆိုလိုပါဘူး။
@@ -46,17 +46,17 @@ parser, type inference နဲ့ typed IR တို့ကလည်း partial �
 
 ## မေးခွန်း ၃ — ဘယ် platform တွေအတွက် binary ရလဲ
 
-v2.15.0 binary က Linux+Windows only publish လုပ်ထားပါတယ် (per-archive SHA-256 checksum ပါ၊ macOS pending၊ release signature/manifest မဆိုထားပါ)။
+v2.15.0 Latest binary က Linux+Windows+macOS arm64 publish လုပ်ထားပါတယ် (per-archive SHA-256 checksum၊ .sha256/.asc signature နဲ့ manifest ပါ; tag CI 22/22)။
 
 | Platform | Architecture | ရနိုင်မှု |
 | --- | --- | --- |
 | Linux | x86_64 | ရပါတယ် |
-| macOS | ARM64 (Apple Silicon) | pending — မရသေးပါ |
+| macOS | ARM64 (Apple Silicon) | ရပါတယ် |
 | Windows | x86_64 | ရပါတယ် |
 | macOS | x64 (Intel) | မပါပါ |
 
-macOS အတွက် binary လုံးဝ မပါသေးတာကို သတိထားပါ (Intel ရော Apple Silicon ပါ)။
-Mac သုံးနေရင် source ကနေ build ရပါမယ် (သင်ခန်းစာ 1 route B)။
+macOS arm64 (Apple Silicon) binary ရပြီး Intel Mac x64 binary မပါတာကို သတိထားပါ။
+Intel Mac သုံးနေရင် source ကနေ build ရပါမယ် (သင်ခန်းစာ 1 route B)။
 
 ## မေးခွန်း ၄ — stdlib function တွေ အကုန် ရပြီလား
 
@@ -79,8 +79,8 @@ true
 
 ## မေးခွန်း ၅ — HTTP server ဖွင့်လို့ ရပြီလား
 
-v2.15.0 binary နဲ့ မရသေးပါဘူး။ `http_serve` က master မှာ v2.15 အတွက် ရှိပြီး v2.14 မှာ မပါပါ (registry `web` package 0.2.0၊ package 79 ခု၊ signing ကျန်သေး)။ HTTP router contract နဲ့ host adapter ရှိပေမယ့်
-real socket မရှိသေးလို့ port ဖွင့်ပြီး browser ကနေ ခေါ်လို့ မရသေးပါ။
+v2.15.0 binary နဲ့ dev server အဖြစ် ရပါတယ်။ `http_serve` က v2.15.0 ထဲ ပါလာပြီ (dev server, sequential, TLS မပါ; registry `web` 0.3.0 / `auth` 0.2.0၊ package 79 ခု၊ registry signing ကျန်သေး)။ HTTP router contract နဲ့ host adapter ကို
+`http_serve` က serve လုပ်ပေးလို့ port ဖွင့်ပြီး browser ကနေ dev အတွက် ခေါ်လို့ ရပြီ၊ production အတွက် မဟုတ်ပါ။
 handler logic ကိုတော့ function အဖြစ် ရေးပြီး စမ်းသပ်ထားနိုင်ပါတယ်။
 အသေးစိတ်ကို [သင်ခန်းစာ 15](15-http-json-sqlite.md) မှာ ကြည့်ပါ။
 
@@ -126,7 +126,7 @@ Hello, Smith
 
 ## အဖြစ်များသော အမှားများ
 
-- **B4 ဆိုတာ အကုန် ပြီးပြီ ထင်ခြင်း** — B4 partial (Linux+Windows only; macOS pending)၊ scope-limited ဖြစ်ပါတယ်။
+- **B4 ဆိုတာ အကုန် ပြီးပြီ ထင်ခြင်း** — B4 partial (Linux+Windows+macOS arm64)၊ scope-limited ဖြစ်ပါတယ်။
 - **self-hosted ဖြစ်ပြီ ထင်ခြင်း** — shipped CLI က Rust reference ဖြစ်ဆဲပါ။
 - **Intel Mac အတွက် binary ရှိတယ် ထင်ခြင်း** — macOS x64 မပါပါ။
 - **docs ထဲက function တိုင်း ရတယ် ထင်ခြင်း** — 3 ခု pending ဖြစ်နေပါတယ်။
@@ -142,11 +142,11 @@ Hello, Smith
 
 ## အကျဉ်းချုပ်
 
-- v2.15.0 က B4 partial (Linux+Windows only; macOS pending) ဖြစ်ပါတယ်။
+- v2.15.0 က B4 partial (Linux+Windows+macOS arm64) ဖြစ်ပါတယ်။
 - shipped CLI က Rust reference ဖြစ်ပြီး `self_hosted=false` ပါ။
-- binary က Linux+Windows only ရပြီး macOS pending ပါ (Intel/Apple Silicon နှစ်ခုလုံး မပါသေး)။
+- binary က Linux+Windows+macOS arm64 ရပြီး Intel Mac x64 မပါပါ။
 - stdlib catalog 68 နဲ့ docs 71 ကွာဟနေပြီး function 3 ခု pending ပါ။
-- HTTP socket နဲ့ SQL execution က အပြည့်အစုံ မရသေးပါ။
+- `http_serve` က dev server (sequential, TLS မပါ) ပဲ ဖြစ်ပြီး SQL execution က အပြည့်အစုံ မရသေးပါ။
 
 ## နောက်သင်ခန်းစာ
 

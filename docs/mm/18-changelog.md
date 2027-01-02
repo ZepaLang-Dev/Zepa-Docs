@@ -15,7 +15,7 @@ Changelog ဆိုတာ version တစ်ခုချင်းစီမှာ 
 
 - changelog ကို ဘယ်လို ဖတ်ရမလဲ သိမယ်။
 - v2.11.19 မှာ ဘာတွေ ပါလဲ၊ ဘာတွေ မပါသေးဘူးလဲ ခွဲခြားနိုင်မယ်။
-- v2.11.19 (historical) binary asset 18 ခုနဲ့ platform ထောက်ပံ့မှုကို သိမယ်။ လက်ရှိ v2.14.0 က Linux+Windows only၊ macOS pending။
+- v2.11.19 (historical) binary asset 18 ခုနဲ့ platform ထောက်ပံ့မှုကို သိမယ်။ လက်ရှိ v2.15.0 Latest က Linux+Windows+macOS arm64 ပါ။
 - upgrade မလုပ်ခင် ဘာတွေ စစ်ရမလဲ သိမယ်။
 - version နံပါတ်ရဲ့ အဓိပ္ပာယ်ကို နားလည်မယ်။
 
@@ -45,21 +45,21 @@ Changelog ဆိုတာ version တစ်ခုချင်းစီမှာ 
 နံပါတ် ကြီးလာတိုင်း ကိုယ့် code အကုန် ပျက်သွားမယ်လို့ မဆိုလိုပါဘူး။
 ဒါပေမယ့် upgrade လုပ်တိုင်း ကိုယ့် program ကို ပြန် run ပြီး စစ်သင့်ပါတယ်။
 
-## အဆင့် ၂ — လက်ရှိ v2.14.0 ရဲ့ အခြေအနေ (v2.11.19 က historical ဥပမာ)
+## အဆင့် ၂ — လက်ရှိ v2.15.0 Latest ရဲ့ အခြေအနေ (v2.11.19 က historical ဥပမာ)
 
-လက်ရှိ release က **v2.14.0** ဖြစ်ပါတယ်။ အဓိက အချက်တွေက ဒီလိုပါ။
+လက်ရှိ release က **v2.15.0 Latest** ဖြစ်ပါတယ်။ အဓိက အချက်တွေက ဒီလိုပါ။
 
-- **B4 partial (Linux+Windows only; macOS pending)** — scope-limited ဖြစ်လို့ language တစ်ခုလုံး ပြီးပြည့်စုံပြီလို့ မဆိုလိုပါ။
+- **B4 partial (Linux+Windows+macOS arm64)** — scope-limited ဖြစ်လို့ language တစ်ခုလုံး ပြီးပြည့်စုံပြီလို့ မဆိုလိုပါ။
 - **Rust reference CLI** — shipped CLI က Rust နဲ့ ရေးထားဆဲဖြစ်ပြီး
   `self_hosted=false` ဖြစ်ပါတယ်။
 - **parser/type/typed IR partial** — အခြေခံ အလုပ်လုပ်ပေမယ့်
   အပြည့်အစုံ မပြီးသေးပါ။
-- **binary က Linux+Windows only** — per-archive SHA-256 checksum ပါ၊ macOS pending၊ release signature/manifest မဆိုထားပါ။
+- **binary က Linux+Windows+macOS arm64** — per-archive SHA-256 checksum၊ .sha256/.asc signature နဲ့ manifest ပါ; tag CI 22/22; Intel Mac x64 မပါပါ။
 
 | Platform | Architecture | ရနိုင်မှု |
 | --- | --- | --- |
 | Linux | x86_64 | ရပါတယ် |
-| macOS | ARM64 (Apple Silicon) | pending — မရသေးပါ |
+| macOS | ARM64 (Apple Silicon) | ရပါတယ် |
 | Windows | x86_64 | ရပါတယ် |
 | macOS | x64 (Intel) | မပါပါ |
 
@@ -69,7 +69,7 @@ changelog ဖတ်တဲ့အခါ ပါလာတာတွေတင် မ�
 v2.11.19 မှာ အောက်ပါ ကန့်သတ်ချက်တွေ ရှိဆဲ ဖြစ်ပါတယ်။
 
 - stdlib catalog 68 နဲ့ docs 71 ကွာဟနေပြီး `upper`, `get`, `exists` pending ပါ။
-- HTTP router contract နဲ့ host adapter ရှိပေမယ့် real socket မရှိသေးပါ။
+- HTTP router contract နဲ့ host adapter ရှိပေမယ့် v2.11.19 မှာ real socket မရှိသေးပါ။ (`http_serve` က နောက်ပိုင်း v2.15.0 မှာ dev server, sequential, TLS မပါ အဖြစ် ပါလာပြီ။)
 - SQLite parameterized query သာ သတ်မှတ်ထားပြီး SQL execution ကို
   အပြည့်အဝ သက်သေမပြရသေးပါ။
 - `ZEPA_UNTRUSTED=1` restricted mode ရှိပေမယ့် `[permissions]` manifest က
@@ -113,7 +113,7 @@ say json({"version": "2.11.19", "lessons": check()})
 ## အဖြစ်များသော အမှားများ
 
 - **changelog မဖတ်ဘဲ upgrade လုပ်ခြင်း** — ပြောင်းလဲမှုတွေကို ကြိုမသိနိုင်ပါ။
-- **B4 ဆိုတာ အကုန် ပြီးပြီ ထင်ခြင်း** — B4 partial (Linux+Windows only; macOS pending)၊ scope-limited ဖြစ်ပါတယ်။
+- **B4 ဆိုတာ အကုန် ပြီးပြီ ထင်ခြင်း** — B4 partial (Linux+Windows+macOS arm64)၊ scope-limited ဖြစ်ပါတယ်။
 - **Intel Mac အတွက် binary ရှာခြင်း** — macOS x64 မပါတာကို သတိထားပါ။
 - **backup မလုပ်ဘဲ upgrade လုပ်ခြင်း** — ပြဿနာ ဖြစ်ရင် ပြန်သွားဖို့ ခက်ပါတယ်။
 - **upgrade ပြီးရင် မစစ်ခြင်း** — ကိုယ့် program ကို ပြန် run ကြည့်ရပါမယ်။
@@ -129,9 +129,9 @@ say json({"version": "2.11.19", "lessons": check()})
 
 ## အကျဉ်းချုပ်
 
-- လက်ရှိ version က v2.14.0 ဖြစ်ပြီး B4 partial (Linux+Windows only; macOS pending) ဖြစ်ပါတယ်။
+- လက်ရှိ version က v2.15.0 Latest ဖြစ်ပြီး B4 partial (acceptance-contract scope; Linux+Windows+macOS arm64) ဖြစ်ပါတယ်။
 - shipped CLI က Rust reference ဖြစ်ပြီး `self_hosted=false` ပါ။
-- binary က Linux+Windows only ရပြီး macOS pending ပါ။
+- binary က Linux+Windows+macOS arm64 ရပြီး Intel Mac x64 မပါပါ။
 - stdlib, HTTP, SQLite, permissions တို့မှာ ကန့်သတ်ချက်တွေ ရှိဆဲဖြစ်လို့
   changelog ကို သေချာ ဖတ်ပြီး project စီစဉ်ပါ။
 - ဒီသင်ခန်းစာနဲ့ Zepa docs အခြေခံ လမ်းကြောင်း ပြီးဆုံးပါပြီ။

@@ -1,14 +1,18 @@
 # Zepa Web — Final Flow (အသေးစိတ် အပြည့်အစုံ)
 
-> **အခြေအနေ update (2026-12-31):** အောက်က status claim
+> **အခြေအနေ update (2027-01-02):** အောက်က status claim
 > တွေက historical ပါ (2026-12-29 ရေး)၊ ဒီ note က
 > အစားထိုးတယ်; design history ကို ဒီအတိုင်း ထားတယ်။
-> အခု: Zepa v2.15.0 Latest (Linux + Windows binary, macOS
-> ကျန်သေး, `self_hosted=false`, B4 Linux + Windows partial);
-> `http_serve` က master မှာ v2.15 အတွက်၊ v2.14 ထဲ မပါ;
-> registry live 79 packages, `web` 0.2.0 (ကျန်တာ 0.1.0),
-> signing ကျန်သေး; Zepa Web dispatch core က v2.14 ထဲ;
-> argon2id ကျန်သေး (အခု iterated SHA-256); SQLite run ရ,
+> အခု: Zepa v2.15.0 Latest (Linux + Windows + macOS arm64
+> binary၊ .sha256/.asc signature + manifest, tag CI 22/22,
+> `self_hosted=false`, B4 က acceptance-contract scope
+> အတွင်း partial); `http_serve` က v2.15.0 ထဲ ပါလာပြီ
+> (dev server, sequential, TLS မပါ); registry live
+> 79 packages, `web` 0.3.0 နဲ့ `auth` 0.2.0 (ကျန်တာ
+> 0.1.0), registry signing ကျန်သေး (checksum-only);
+> argon2id က web 0.3.0 / auth 0.2.0 ထဲ ပါလာပြီ;
+> SDK 0.3.0 publish ပြီးပြီ; VS Code Marketplace
+> extension v0.3.1 live; SQLite run ရ,
 > postgres/mysql/redis/mongodb builder/protocol-ready,
 > TCP driver လို; Inertia adapter verification ကျန်သေး။
 

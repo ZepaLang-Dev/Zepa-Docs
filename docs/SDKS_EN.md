@@ -1,7 +1,7 @@
 # Zepa SDKs — v0.3.0 published
 
-Install Zepa v2.15.0 first (Latest; Linux + Windows binaries,
-macOS pending): https://github.com/hidecard/zepa/releases/tag/v2.15.0
+Install Zepa v2.15.0 first (Latest; Linux + Windows + macOS arm64
+binaries, .sha256/.asc signatures + manifest; tag CI 22/22): https://github.com/hidecard/zepa/releases/tag/v2.15.0
 SDKs wrap the `zepa` CLI; they do not bundle the binary.
 
 All four SDKs are published at **0.3.0** (2026-12-31):
@@ -19,5 +19,6 @@ Announcement: https://github.com/hidecard/zepa/discussions/36
 
 Honest status: shipped CLI is the Rust reference
 (`self_hosted=false`); Zepa v2.15.0 is Latest with Linux +
-Windows binaries, macOS pending, and B4 is partial
-(Linux + Windows only).
+Windows + macOS arm64 binaries (.sha256/.asc signatures +
+manifest; tag CI 22/22), and B4 is partial in
+acceptance-contract scope.

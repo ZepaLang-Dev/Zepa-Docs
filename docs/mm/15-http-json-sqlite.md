@@ -3,10 +3,14 @@
 Backend application တစ်ခုမှာ အဓိက အလုပ် သုံးခု ရှိပါတယ် — request လက်ခံတာ၊
 data ကို JSON အဖြစ် ပြန်ပေးတာနဲ့ database မှာ သိမ်းတာပါ။ ဒီသင်ခန်းစာမှာ Zepa ရဲ့
 HTTP, JSON, SQLite လမ်းကြောင်းကို ရှင်းပြပါမယ်။ ဒါပေမယ့် အစမှာတင် ရိုးသားစွာ
-ပြောထားရမှာက လက်ရှိ အခြေအနေက contract အဆင့်မှာ ရှိသေးတယ် ဆိုတာပါ။
+ပြောထားရမှာက v2.15.0 `http_serve` က dev server (sequential, TLS မပါ)
+အဖြစ် ပါလာပြီး production server မဟုတ်သေးဘူး ဆိုတာပါ။
 
-> **သတိ:** HTTP router contract နဲ့ host adapter ရှိပေမယ့် v2.15.0 binary မှာ real socket မရှိသေးပါ (`http_serve` က master မှာ v2.15 အတွက် ရှိပြီး v2.14 မှာ မပါပါ၊ registry `web` package က 0.2.0၊ package 79 ခုထဲက တစ်ခုဖြစ်ပြီး signing ကျန်သေးပါတယ်)။
-> ဆိုလိုတာက port ဖွင့်ပြီး browser ကနေ တကယ် ခေါ်လို့ ရသေးတာ မဟုတ်ပါဘူး။
+> **သတိ:** HTTP router contract နဲ့ host adapter ကို v2.15.0 မှာ ပါလာတဲ့
+> `http_serve` က serve လုပ်ပေးပါတယ် — dev server ဖြစ်ပြီး sequential၊ TLS မပါပါ၊
+> production server မဟုတ်ပါ (registry package 79 ခုထဲမှာ `web` 0.3.0 နဲ့
+> `auth` 0.2.0 ပါပြီး registry signing ကျန်သေးပါတယ်)။
+> ဆိုလိုတာက port ဖွင့်ပြီး browser ကနေ dev အတွက် ခေါ်လို့ ရပြီ၊ production အတွက် မဟုတ်ပါ။
 > SQLite ဘက်မှာလည်း parameterized query သာ ခွင့်ပြုပြီး SQL execution ကို
 > အပြည့်အဝ သက်သေမပြရသေးပါ။
 
@@ -76,8 +80,9 @@ say json(handle("/unknown"))
 ```
 
 သတိထားပါ — ဒါက handler logic ကို စမ်းသပ်တဲ့ code ဖြစ်ပြီး server တကယ်
-ဖွင့်ထားတာ မဟုတ်ပါဘူး။ real socket မရှိသေးလို့ browser ကနေ ခေါ်လို့ မရသေးပါ။
-host adapter က ဒီ contract ကို တကယ့် network နဲ့ ဆက်ပေးမယ့် အလွှာ ဖြစ်ပါတယ်။
+ဖွင့်ထားတာ မဟုတ်ပါဘူး။ v2.15.0 `http_serve` (dev server, sequential, TLS မပါ)
+နဲ့ serve လုပ်မှ browser ကနေ ခေါ်လို့ ရပါမယ်။
+host adapter က ဒီ contract ကို တကယ့် network နဲ့ ဆက်ပေးတဲ့ အလွှာ ဖြစ်ပါတယ်။
 
 ## အဆင့် ၃ — JSON response body ဆောက်ခြင်း
 
@@ -136,8 +141,9 @@ true
 
 ## အဖြစ်များသော အမှားများ
 
-- **server ရပြီလို့ ထင်ခြင်း** — router contract နဲ့ host adapter ပဲ ရှိသေးပြီး
-  real socket မရှိသေးပါ။
+- **production server ရပြီလို့ ထင်ခြင်း** — `http_serve` က v2.15.0 မှာ
+  dev server (sequential, TLS မပါ) အဖြစ်ပဲ ပါလာပြီး router contract နဲ့
+  host adapter က အခြေခံ ဖြစ်ပါတယ်။
 - **JSON ကို string ဆက်ပြီး ဆောက်ခြင်း** — quote/comma အမှား ဖြစ်လွယ်လို့
   map ဆောက်ပြီး `json()` သုံးပါ။
 - **SQL ထဲ user input တိုက်ရိုက် ထည့်ခြင်း** — SQL injection ဖြစ်နိုင်လို့
@@ -158,8 +164,9 @@ true
 ## အကျဉ်းချုပ်
 
 - HTTP အလုပ်ကို request map → handler → response map ဆိုတဲ့ contract အဖြစ် မြင်နိုင်ပါတယ်။
-- router contract နဲ့ host adapter ရှိပေမယ့် real socket မရှိသေးလို့
-  browser ကနေ တကယ် ခေါ်လို့ မရသေးပါ။
+- router contract နဲ့ host adapter ကို v2.15.0 `http_serve` (dev server,
+  sequential, TLS မပါ) က serve လုပ်ပေးလို့ browser ကနေ dev အတွက်
+  ခေါ်လို့ ရပြီ၊ production အတွက် မဟုတ်ပါ။
 - JSON response ကို map/list ဆောက်ပြီး `json()` နဲ့ ပြောင်းတာ အကောင်းဆုံးပါ။
 - SQLite မှာ parameterized query သာ ခွင့်ပြုပြီး SQL execution ကို
   အပြည့်အဝ သက်သေမပြရသေးပါ။

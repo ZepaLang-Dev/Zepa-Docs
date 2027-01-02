@@ -1,7 +1,7 @@
 # Zepa SDK များ — v0.3.0 published
 
-Zepa v2.15.0 အရင် install လုပ်ပါ (Latest; Linux + Windows
-binary, macOS ကျန်သေး):
+Zepa v2.15.0 အရင် install လုပ်ပါ (Latest; Linux + Windows +
+macOS arm64 binary၊ .sha256/.asc signature + manifest; tag CI 22/22):
 https://github.com/hidecard/zepa/releases/tag/v2.15.0
 SDK တွေက `zepa` CLI ကို wrap လုပ်တာပါ; binary မပါပါ။
 
@@ -20,5 +20,6 @@ Announcement: https://github.com/hidecard/zepa/discussions/36
 
 အခြေအနေ အမှန်: shipped CLI က Rust reference ပါ
 (`self_hosted=false`); Zepa v2.15.0 က Latest၊ Linux +
-Windows binary နဲ့၊ macOS ကျန်သေး၊ B4 က partial
-(Linux + Windows ပဲ)။
+Windows + macOS arm64 binary နဲ့ (.sha256/.asc signature +
+manifest; tag CI 22/22)၊ B4 က acceptance-contract scope
+အတွင်း partial ပဲ။

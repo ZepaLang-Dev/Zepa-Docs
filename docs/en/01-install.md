@@ -1,6 +1,6 @@
 # 1. Installing Zepa
 
-> **Zepa v2.15.0 — B4 partial (Linux+Windows only; macOS pending).** The shipped CLI is
+> **Zepa v2.15.0 — B4 partial (Linux+Windows+macOS arm64).** The shipped CLI is
 > still the Rust reference implementation (`self_hosted=false`); parser, type
 > inference, and typed IR are partial. This book teaches the proven surface and
 > says plainly where a limitation exists.
@@ -37,7 +37,7 @@ You only need Rust if you build Zepa itself from source (route B below).
 3. Download the archive for your platform:
    - Linux x86_64
    - Windows x86_64
-   - macOS — pending for v2.15.0 (no macOS binary yet; use route B below)
+   - macOS arm64 (Apple Silicon) — no Intel x64 binary; Intel Macs use route B below
 4. Extract the archive. It contains the `zepa` executable
    (`zepa.exe` on Windows).
 5. Put the executable somewhere on your `PATH`, for example:
@@ -46,9 +46,9 @@ You only need Rust if you build Zepa itself from source (route B below).
      environment variable.
 6. Open a **new** terminal and verify (section 1.4).
 
-> **Honest status:** v2.15.0 is marked Latest with Linux+Windows binaries
-> published (per-archive SHA-256 checksums; no macOS binary yet — macOS is
-> pending, and no release signatures/manifest are claimed). If the asset for your platform is missing, do not
+> **Honest status:** v2.15.0 is marked Latest with Linux+Windows+macOS arm64
+> binaries published (per-archive SHA-256 checksums, .sha256/.asc signatures
+> and a manifest; tag CI 22/22; no Intel Mac x64 binary). If the asset for your platform is missing, do not
 > download a binary from anywhere else — use route B, or check back later.
 > Always verify a downloaded archive against the published SHA-256 checksum
 > when one is provided.

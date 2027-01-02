@@ -1,14 +1,17 @@
 # Zepa Web — Final Flow (Full Detailed)
 
-> **Status update (2026-12-31):** the status claims below are
+> **Status update (2027-01-02):** the status claims below are
 > historical (written 2026-12-29) and are superseded by this
 > note; the design history is kept intact. Current: Zepa
-> v2.15.0 Latest (Linux + Windows binaries, macOS pending,
-> `self_hosted=false`, B4 partial Linux + Windows only);
-> `http_serve` is on master for v2.15, not in v2.14; registry
-> live 79 packages, `web` 0.2.0 (others 0.1.0), signing
-> pending; Zepa Web dispatch core in v2.14; argon2id pending
-> (iterated SHA-256 now); SQLite runs, postgres/mysql/redis/
+> v2.15.0 Latest (Linux + Windows + macOS arm64 binaries,
+> .sha256/.asc signatures + manifest, tag CI 22/22,
+> `self_hosted=false`, B4 partial in acceptance-contract
+> scope); `http_serve` shipped in v2.15.0 (dev server,
+> sequential, no TLS); registry live 79 packages, `web`
+> 0.3.0 and `auth` 0.2.0 (others 0.1.0), registry signing
+> pending (checksum-only); argon2id shipped in web 0.3.0 /
+> auth 0.2.0; SDKs 0.3.0 published; VS Code Marketplace
+> extension v0.3.1 live; SQLite runs, postgres/mysql/redis/
 > mongodb builder/protocol-ready, need a TCP driver; Inertia
 > adapter verification pending.
 

@@ -1,6 +1,6 @@
 # 5. Types
 
-> **Zepa v2.15.0 — B4 partial (Linux+Windows only; macOS pending).** Shipped CLI က
+> **Zepa v2.15.0 — B4 partial (Linux+Windows+macOS arm64).** Shipped CLI က
 > Rust reference (`self_hosted=false`)၊ type inference က **partial** ပါ —
 > ဒီအခန်းက ဒီနေ့ စစ်နေတဲ့ annotated surface ကို သင်ပြီး inference ကန့်သတ်
 > ရှိတဲ့နေရာ မှတ်သားမယ်။

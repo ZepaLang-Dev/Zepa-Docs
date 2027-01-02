@@ -10,7 +10,7 @@
 <main><div class="hero"><span class="badge">Design frozen v2.3</span><h1>Zepa Web</h1>
 <p><strong>One declaration, explicit surfaces, per-field control.</strong> Shape / Action / Screen — MVT with Zepa's own names and <code>@</code> screen syntax, vertical slices, explicit wiring. Auto-generate the boring CRUD. Never auto-guess custom actions.</p>
 <div class="btns"><a class="btn" href="en/quick-start.html">Start building</a><a class="btn ghost" href="en/core-idea.html">Learn the flow</a></div></div>
-<div class="status"><strong>Status (honest, 2027-01-02):</strong> Zepa v2.15.0 is Latest (Linux + Windows binaries, macOS pending; B4 partial, self_hosted=false) and the Zepa Web dispatch core is in it. Registry: 79 packages, web 0.3.0 (needs Zepa >= 2.15), auth 0.2.0 (Argon2id). <code>http_serve</code> ships in v2.15 (dev server, sequential, no TLS) — not a runnable server on v2.14 yet. Registry live: 79 packages, <code>web</code> 0.2.0, signing pending. Inertia protocol-compatible by design, adapter verification pending. SQLite is the only runnable database today; Postgres/MySQL/MongoDB/Redis are builder/protocol-ready and need a TCP driver.</div>
+<div class="status"><strong>Status (honest, 2027-01-02):</strong> Zepa v2.15.0 is Latest (Linux + Windows + macOS arm64 binaries, .sha256/.asc signatures + manifest, tag CI 22/22; B4 partial in acceptance-contract scope, self_hosted=false) and the Zepa Web dispatch core is in it. Registry: 79 packages, web 0.3.0 (needs Zepa >= 2.15), auth 0.2.0 (Argon2id). <code>http_serve</code> shipped in v2.15.0 (dev server, sequential, no TLS). Registry live: 79 packages, <code>web</code> 0.3.0, <code>auth</code> 0.2.0, registry signing pending. Inertia protocol-compatible by design, adapter verification pending. SQLite is the only runnable database today; Postgres/MySQL/MongoDB/Redis are builder/protocol-ready and need a TCP driver.</div>
 <div class="cards">
 <div class="card"><h3>Shape</h3><p>Declare data once. Expose admin, API, form and SPA surfaces explicitly, field by field.</p></div>
 <div class="card"><h3>Action</h3><p>Custom logic stays explicit — return a Screen, JSON, or an Inertia page.</p></div>
@@ -18,7 +18,7 @@
 <div class="card"><h3>Safe by default</h3><p>Parameterized SQL, CSRF, server-side sessions, draft rows never leak to the API.</p></div></div>
 
 <section id="start"><h2>Quick start</h2>
-<div class="step"><div class="num">1</div><div><strong>Install Zepa</strong> — get the v2.15.0 release (Linux/Windows; macOS pending), then check <code>zepa --version</code>.</div></div>
+<div class="step"><div class="num">1</div><div><strong>Install Zepa</strong> — get the v2.15.0 Latest release (Linux/Windows/macOS arm64), then check <code>zepa --version</code>.</div></div>
 <div class="step"><div class="num">2</div><div><strong>Add the web package</strong><pre>zepa add web</pre></div></div>
 <div class="step"><div class="num">3</div><div><strong>Run the blog starter</strong> from the <a href="https://github.com/ZepaLang-Dev/zepa-web">framework repo</a> — dispatch demo returns <code>GET / 200</code> and API JSON today; the runnable server ships in v2.15 with <code>http_serve</code> (dev server, sequential, no TLS).</div></div></section>
 

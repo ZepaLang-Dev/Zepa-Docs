@@ -4,7 +4,7 @@ Sooner or later a program must talk to the outside world: answer a web request, 
 lesson explains how Zepa approaches those three jobs today — and, just as carefully, what Zepa does **not** do yet. Knowing the boundary will
 save you from building on a promise nobody made.
 
-> **Honesty note.** Zepa v2.15.0 is B4 partial (Linux+Windows only; macOS pending), scope-limited to the tested contract. The shipped CLI is the Rust
+> **Honesty note.** Zepa v2.15.0 is B4 partial (Linux+Windows+macOS arm64), scope-limited to the tested contract. The shipped CLI is the Rust
 > reference implementation (`self_hosted=false`), and the parser, type inference, and typed IR are partial. HTTP and database support below
 > must be read with that in mind.
 
@@ -12,7 +12,7 @@ save you from building on a promise nobody made.
 
 By the end of this lesson you will be able to:
 
-- Describe Zepa's HTTP model: a router contract plus a host adapter, with no real socket in Zepa yet.
+- Describe Zepa's HTTP model: a router contract plus a host adapter, served in v2.15.0 by the `http_serve` dev server (sequential, no TLS).
 - Route a request path to a handler using only known syntax.
 - Return data as JSON text with `json()`.
 - Explain parameterized SQLite queries and why they matter.
@@ -33,8 +33,7 @@ By the end of this lesson you will be able to:
 
 ## Step 1: The Honest HTTP Picture
 
-Many languages open a network socket, listen on a port, and answer requests directly. **Zepa does not do that yet.** There is no real socket
-in Zepa today, and this lesson will not show you a fake `listen` call to pretend otherwise.
+Many languages open a network socket, listen on a port, and answer requests directly. Since v2.15.0, Zepa ships `http_serve` for exactly that job — a **development server** (sequential, no TLS), not a production server. This lesson teaches the router contract underneath it, because that contract is what you write and test.
 
 Instead, Zepa's HTTP support is a **router contract** plus a **host adapter**. Your Zepa code decides, for a given request path, what the
 response should be. The host adapter — code on the host side, outside your Zepa program — is responsible for the actual network side and for
@@ -104,8 +103,8 @@ Expected output: one line of JSON text holding the three names, followed by:
 
 ## Step 4: Walking a List of Paths
 
-Because routing is plain code, you can test many paths in a loop before any host adapter exists. This is the workflow the router contract is
-designed for.
+Because routing is plain code, you can test many paths in a loop without starting a server. This is the workflow the router contract is
+designed for; `http_serve` (v2.15.0, dev server, sequential, no TLS) is the host side that serves it.
 
 ```zepa
 fn route(path):
@@ -158,7 +157,7 @@ Your responsibility is steps 2 and 3, and they are testable today with nothing b
 
 ## Common Mistakes
 
-- **Expecting a socket.** There is no real socket in Zepa yet; HTTP is a router contract plus a host adapter.
+- **Expecting a production server.** `http_serve` shipped in v2.15.0 as a dev server (sequential, no TLS); HTTP here is still a router contract plus a host adapter.
 - **Checking general prefixes first.** A broad check placed early hides every specific route below it.
 - **Gluing SQL together.** Values belong in parameters, never pasted into SQL text. Parameterized only means only.
 - **Assuming SQL already runs from Zepa.** Zepa-side SQL execution is not proven; plan around that fact.
@@ -169,12 +168,12 @@ Your responsibility is steps 2 and 3, and they are testable today with nothing b
 1. Extend the router with a `"/lessons"` branch placed before the `else`, and trace three paths by hand.
 2. Write a handler that returns a map with `area` and `count` fields as JSON, where the count comes from `len()` of a list.
 3. Rewrite this unsafe idea as a parameterized query shape: "find users whose name is whatever the visitor typed."
-4. In your own words, explain what the host adapter does that Zepa itself does not do yet.
+4. In your own words, explain what the host adapter / `http_serve` does, and what your router code does.
 
 ## Summary
 
-Zepa's HTTP story in v2.15.0 is a router contract plus a host adapter, with no real socket in the released binary yet (`http_serve` is on master for v2.15, not in v2.14; the registry `web` package is 0.2.0 among 79 packages, signing pending). Routing is plain `starts_with()` logic, responses
+Zepa's HTTP story in v2.15.0 is a router contract plus a host adapter, served by `http_serve`, which shipped in v2.15.0 as a dev server (sequential, no TLS; the registry lists 79 packages including `web` 0.3.0 and `auth` 0.2.0, registry signing pending). Routing is plain `starts_with()` logic, responses
 are maps or lists turned into JSON text with `json()`, and SQLite work must be parameterized only — while Zepa-side SQL execution is not
-proven. All of this sits inside v2.15.0's scope-limited B4 partial status (Linux+Windows only; macOS pending) and Rust reference CLI (`self_hosted=false`).
+proven. All of this sits inside v2.15.0's scope-limited B4 partial status (Linux+Windows+macOS arm64) and Rust reference CLI (`self_hosted=false`).
 
 Next lesson: [16. Security](16-security.md)

@@ -110,7 +110,7 @@ review the difference before committing.
 The static registry is live at
 [https://zepalang-dev.github.io/zepa-packages/index.json](https://zepalang-dev.github.io/zepa-packages/index.json)
 (repo: [ZepaLang-Dev/zepa-packages](https://github.com/ZepaLang-Dev/zepa-packages)).
-The live index currently lists **79 packages**, including `web` **0.2.0**; maintainer signing is still pending (see honest limits below). Examples from the index (`sqlite`/`jwt` use guest `db_*`/`crypto` and work with the released binary, e.g. `zepa add sqlite`), SHA-256-checksummed:
+The live index currently lists **79 packages**, including `web` **0.3.0** and `auth` **0.2.0** (others 0.1.0); maintainer signing is still pending (see honest limits below). Examples from the index (`sqlite`/`jwt` use guest `db_*`/`crypto` and work with the released binary, e.g. `zepa add sqlite`), SHA-256-checksummed:
 
 | Package | What it does |
 |---|---|
@@ -136,10 +136,11 @@ current binary: `zepa search json`, `zepa add json`, `zepa add sqlite`.
 
 ---
 
-> **Honesty footer — Zepa v2.15.0.** B4 partial (Linux+Windows only; macOS pending) within its
+> **Honesty footer — Zepa v2.15.0.** B4 partial (Linux+Windows+macOS arm64) within its
 > acceptance-contract scope only; parser, type checking, and typed IR are
 > still partial. The shipped CLI is the Rust reference implementation
-> (`self_hosted=false`), and v2.15.0 Linux+Windows binaries are published with
-> per-archive SHA-256 checksums; macOS is pending. A
+> (`self_hosted=false`), and v2.15.0 Latest Linux+Windows+macOS arm64 binaries are published with
+> per-archive SHA-256 checksums, .sha256/.asc signatures and a manifest
+> (tag CI 22/22). A
 > `zepa check --json` schema v1 is prepared; do not treat it as a shipped,
 > stable interface yet.

@@ -4,7 +4,7 @@ Security is not a feature you add at the end. It is a set of habits: run untrust
 secrets out of source files, and never let user input rewrite your queries. This lesson teaches those habits for
 Zepa, and separates what exists today from what is only proposed.
 
-> **Honesty note.** Zepa v2.15.0 is B4 partial (Linux+Windows only; macOS pending), scope-limited to the tested contract. The
+> **Honesty note.** Zepa v2.15.0 is B4 partial (Linux+Windows+macOS arm64), scope-limited to the tested contract. The
 > shipped CLI is the Rust reference implementation (`self_hosted=false`), and the parser, type inference, and typed
 > IR are partial. A security claim is only as good as its scope, so read on with that discipline.
 
@@ -135,7 +135,7 @@ Before running or sharing a Zepa program, walk this list:
 2. Does the source contain any secret? Remove it, and rotate it if it was ever shared.
 3. Are database queries parameterized, with no glued values?
 4. Am I relying on `[permissions]`? Stop — it is proposed and prepared, not yet enforced.
-5. Am I inside the proven scope? B4 status is partial (Linux+Windows only; macOS pending) and scope-limited, the CLI is the Rust reference
+5. Am I inside the proven scope? B4 status is partial (Linux+Windows+macOS arm64) and scope-limited, the CLI is the Rust reference
    (`self_hosted=false`), and parser, type inference, and typed IR are partial.
 
 ## Common Mistakes

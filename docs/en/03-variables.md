@@ -1,6 +1,6 @@
 # 3. Variables and Values
 
-> **Zepa v2.15.0 — B4 partial (Linux+Windows only; macOS pending).** Shipped CLI is
+> **Zepa v2.15.0 — B4 partial (Linux+Windows+macOS arm64).** Shipped CLI is
 > the Rust reference (`self_hosted=false`); parser/type/typed IR partial.
 
 Programs compute with *values* and remember them under *names*. This chapter

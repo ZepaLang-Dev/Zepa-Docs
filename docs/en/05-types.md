@@ -1,6 +1,6 @@
 # 5. Types
 
-> **Zepa v2.15.0 — B4 partial (Linux+Windows only; macOS pending).** Shipped CLI is
+> **Zepa v2.15.0 — B4 partial (Linux+Windows+macOS arm64).** Shipped CLI is
 > the Rust reference (`self_hosted=false`); type inference is **partial** —
 > this chapter teaches the annotated surface that is checked today and marks
 > where inference is still limited.

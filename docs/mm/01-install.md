@@ -1,6 +1,6 @@
 # 1. Zepa သွင်းနည်း (Installing Zepa)
 
-> **Zepa v2.15.0 — B4 partial (Linux+Windows only; macOS pending).** Shipped CLI က
+> **Zepa v2.15.0 — B4 partial (Linux+Windows+macOS arm64).** Shipped CLI က
 > Rust reference ဖြစ်နေဆဲ (`self_hosted=false`)၊ parser/type/typed IR က
 > partial ဖြစ်တယ်။ ဒီစာအုပ်က proven surface ကိုပဲ သင်ပြီး limitation ရှိရင်
 > ပွင့်ပွင့်လင်းလင်း ပြောမယ်။
@@ -36,16 +36,16 @@ source ကနေ build တဲ့အခါပဲ (route B)။
 3. Platform အလိုက် archive download ပါ —
    - Linux x86_64
    - Windows x86_64
-   - macOS — pending for v2.15.0 (no macOS binary yet; use route B below)
+   - macOS arm64 (Apple Silicon) — no Intel x64 binary; Intel Macs use route B below
 4. Archive ဖြည်ပါ။ `zepa` executable ပါမယ် (Windows မှာ `zepa.exe`)။
 5. Executable ကို `PATH` ထဲက folder တစ်ခုမှာ ထားပါ —
    - Linux/macOS: `~/.local/bin/zepa` (အဲ့ folder `PATH` ထဲ ရှိရမယ်)
    - Windows: `C:\zepa\` လို folder၊ user `Path` ထဲ ထည့်ပါ။
 6. Terminal **အသစ်** ဖွင့်ပြီး စစ်ပါ (1.4)။
 
-> **Honest status:** v2.15.0 က Latest ဖြစ်ပြီး Linux+Windows binary တွေ
-> publish ထားပါတယ် (per-archive SHA-256 checksum ပါ၊ macOS binary မရှိသေးပါ —
-> macOS pending ဖြစ်ပြီး release signature/manifest မဆိုထားပါ)။
+> **Honest status:** v2.15.0 က Latest ဖြစ်ပြီး Linux+Windows+macOS arm64
+> binary တွေ publish ထားပါတယ် (per-archive SHA-256 checksum၊ .sha256/.asc
+> signature နဲ့ manifest ပါ; tag CI 22/22; Intel Mac x64 binary မပါပါ)။
 > ကိုယ့် platform asset မရှိသေးရင် တခြားနေရာက binary မယူပါနဲ့ — route B
 > သုံးပါ သို့မဟုတ် နောက်မှ ပြန်စစ်ပါ။ SHA-256 checksum ပေးထားရင်
 > download ထားတာနဲ့ တိုက်စစ်ပါ။

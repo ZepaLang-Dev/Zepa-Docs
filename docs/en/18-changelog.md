@@ -2,7 +2,7 @@
 
 A changelog is a project's memory. It records what shipped, what was proven, what changed under
 the reader's feet, and what was deliberately deferred. This lesson teaches you to read
-Zepa's changelog critically, the current release is v2.14.0 (B4 partial: Linux+Windows binaries, macOS pending, `self_hosted=false`), and v2.11.19 is used below as the historical worked example, so release announcements
+Zepa's changelog critically, the current release is v2.15.0 Latest (B4 partial in acceptance-contract scope: Linux+Windows+macOS arm64 binaries, .sha256/.asc signatures + manifest, tag CI 22/22, `self_hosted=false`), and v2.11.19 is used below as the historical worked example, so release announcements
 never mislead you.
 
 > **Honesty note.** Zepa v2.11.19 is B4 acceptance-contract certified, scope-limited to the
@@ -87,8 +87,8 @@ includes:
   `self_hosted=false`. Zepa building itself entirely is a future stage, not this release.
 - **Compiler maturity.** Parser, type inference, and typed IR remain partial; deepening them
   comes before feature sprawl.
-- **Real sockets and a web framework.** HTTP remains a router contract plus a host adapter,
-  with no real socket in Zepa yet.
+- **Real sockets and a web framework (in v2.11.19).** HTTP then remained a router contract plus a host adapter,
+  with no real socket in Zepa yet. (`http_serve` later shipped in v2.15.0 as a dev server, sequential, no TLS.)
 - **Proven Zepa-side SQL execution.** SQLite work is parameterized only, and execution from Zepa
   is not proven.
 - **Stdlib catalog finalisation.** The catalog records 68 entries against the docs index's 71,

@@ -90,7 +90,7 @@ output in bug reports.
 In Zepa v2.15.0, `zepa build` is **validation-only**: it checks the project
 and produces no artifact. Useful as a gate, but a release script must not
 expect a file afterwards. Native binary assets for Zepa itself are likewise
-published for Linux+Windows with per-archive SHA-256 checksums (macOS pending); build from source when an asset is unavailable.
+published for Linux+Windows+macOS arm64 with per-archive SHA-256 checksums, .sha256/.asc signatures and a manifest (tag CI 22/22; no Intel Mac x64 binary); build from source when an asset is unavailable.
 
 ## 12.4 Common mistakes
 
@@ -132,10 +132,11 @@ published for Linux+Windows with per-archive SHA-256 checksums (macOS pending); 
 
 ---
 
-> **Honesty footer — Zepa v2.15.0.** B4 partial (Linux+Windows only; macOS pending) within its
+> **Honesty footer — Zepa v2.15.0.** B4 partial (Linux+Windows+macOS arm64) within its
 > acceptance-contract scope only; parser, type checking, and typed IR are
 > still partial. The shipped CLI is the Rust reference implementation
-> (`self_hosted=false`), and v2.15.0 Linux+Windows binaries are published with
-> per-archive SHA-256 checksums; macOS is pending. A
+> (`self_hosted=false`), and v2.15.0 Latest Linux+Windows+macOS arm64 binaries are published with
+> per-archive SHA-256 checksums, .sha256/.asc signatures and a manifest
+> (tag CI 22/22). A
 > `zepa check --json` schema v1 is prepared; do not treat it as a shipped,
 > stable interface yet.
