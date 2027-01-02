@@ -31,7 +31,7 @@ Honest status (2026-12-31): Zepa **v2.14.0** is Latest
 (Linux + Windows binaries; macOS pending; `self_hosted=false`;
 B4 partial, Linux + Windows only). `http_serve` is on master
 for v2.15 and is **not** in v2.14. Registry live: **79
-packages**, `web` **0.2.0**, others 0.1.0, signing pending
+packages**, `web` **0.3.0**, `auth` **0.2.0**, others 0.1.0, signing pending
 (checksum-only). Zepa Web dispatch core is in v2.14; argon2id
 is pending (iterated SHA-256 now); SQLite runs, while
 postgres/mysql/redis/mongodb are builder/protocol-ready and
@@ -44,7 +44,7 @@ need a TCP driver; Inertia adapter verification is pending.
 - Zepa Web docs repo: [ZepaLang-Dev/zepa-web-docs](https://github.com/ZepaLang-Dev/zepa-web-docs)
   (live: https://zepalang-dev.github.io/zepa-web-docs/site/)
 - Playground: [Zepa Studio](https://zepalang-dev.github.io/zepa-studio/)
-  (88 mirror entries, WASM pinned v2.14.0)
+  (88 registry entries (79 packages, `web` 0.3.0, `auth` 0.2.0), 18 examples, WASM pinned v2.14.0)
 - Agent Skills + MCP: [ZepaLang-Dev/zepa-skills](https://github.com/ZepaLang-Dev/zepa-skills)
   (v0.2.0)
 - Org: [ZepaLang-Dev](https://github.com/ZepaLang-Dev)
