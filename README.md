@@ -38,7 +38,7 @@ Honest status (2027-01-02): Zepa **v2.15.0** is Latest (Linux + Windows binaries
 - Zepa Web docs repo: [ZepaLang-Dev/zepa-web-docs](https://github.com/ZepaLang-Dev/zepa-web-docs)
   (live: https://zepalang-dev.github.io/zepa-web-docs/site/)
 - Playground: [Zepa Studio](https://zepalang-dev.github.io/zepa-studio/)
-  (88 registry entries (79 packages, `web` 0.3.0, `auth` 0.2.0), 18 examples, WASM pinned v2.14.0)
+  (88 registry entries (79 packages, `web` 0.3.0, `auth` 0.2.0), 18 examples, WASM pinned v2.15.0)
 - Agent Skills + MCP: [ZepaLang-Dev/zepa-skills](https://github.com/ZepaLang-Dev/zepa-skills)
   (v0.3.1)
 - Org: [ZepaLang-Dev](https://github.com/ZepaLang-Dev)

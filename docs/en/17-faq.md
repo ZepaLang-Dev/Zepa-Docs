@@ -5,7 +5,7 @@ common Zepa questions in one place, plainly, including the uncomfortable ones. I
 disappoints you, it is still better than discovering the truth after you have built on a
 misunderstanding.
 
-> **Honesty note.** Zepa v2.14.0 is B4 partial (Linux+Windows only; macOS pending), scope-limited to the
+> **Honesty note.** Zepa v2.15.0 is B4 partial (Linux+Windows only; macOS pending), scope-limited to the
 > tested contract. The shipped CLI is the Rust reference implementation (`self_hosted=false`),
 > and the parser, type inference, and typed IR are partial. Most answers below are consequences
 > of those three facts.
@@ -33,19 +33,19 @@ By the end of this lesson you will be able to:
 
 ## Is Zepa Production-Ready?
 
-Short answer: **not as a general production platform, not yet.** Zepa v2.14.0 is B4 partial (Linux+Windows only; macOS pending), and that status is scope-limited: the tested acceptance contract
+Short answer: **not as a general production platform, not yet.** Zepa v2.15.0 is B4 partial (Linux+Windows only; macOS pending), and that status is scope-limited: the tested acceptance contract
 passed, which is a real achievement and a narrow one. It does not mean every feature is
 finished or battle-tested.
 
 The parser, type inference, and typed IR are partial. HTTP is a router contract plus a host
-adapter, with no real socket in the v2.14.0 binary yet (`http_serve` is on master for v2.15, not in v2.14). Zepa-side SQL execution is not proven. A fair summary
+adapter, with no real socket in the v2.15.0 binary yet (`http_serve` is on master for v2.15, not in v2.14). Zepa-side SQL execution is not proven. A fair summary
 is: excellent for learning, experimenting, and evaluating the language; risky as the sole
 foundation for a business-critical system today. Decide with eyes open, and re-check each
 release.
 
 ## Do I Need Rust?
 
-To **use** Zepa, no — on Linux or Windows. v2.14.0 binaries are published for Linux+Windows only, with per-archive SHA-256 checksums; the macOS binary is still pending and no release signatures/manifest are claimed, so Mac users build from source for now.
+To **use** Zepa, no — on Linux or Windows. v2.15.0 binaries are published for Linux+Windows only, with per-archive SHA-256 checksums; the macOS binary is still pending and no release signatures/manifest are claimed, so Mac users build from source for now.
 
 To **build or hack on** Zepa itself, Rust matters, because the shipped CLI is still the Rust
 reference implementation and `self_hosted=false`: Zepa does not yet build itself. That is a
@@ -54,7 +54,7 @@ behind the curtain.
 
 ## Is There a Web Framework?
 
-Partly. Zepa Web exists as the registry package `web` **0.2.0** (the registry lists 79 packages; maintainer signing is pending), but there is no real socket in the v2.14.0 binary yet: `http_serve` is on master for v2.15, **not in v2.14**. What you can use today is the router contract
+Partly. Zepa Web exists as the registry package `web` **0.2.0** (the registry lists 79 packages; maintainer signing is pending), but there is no real socket in the v2.15.0 binary yet: `http_serve` is on master for v2.15, **not in v2.14**. What you can use today is the router contract
 plus a host adapter, taught in Lesson 15: your Zepa code maps paths to responses, and host-side
 code owns the network. Routing logic is testable today; do not plan a v2.14 deployment around `http_serve`.
 
@@ -65,7 +65,7 @@ Start with the documentation you are reading: every lesson's examples use only k
 `upper()`, `len()`, and `starts_with()` — and each output is hand-traced, so you can trust what
 you see. Work through the exercises; they are samples you write yourself.
 
-Beyond the lessons, check the repository documentation and the v2.14.0 release notes for the
+Beyond the lessons, check the repository documentation and the v2.15.0 release notes for the
 current sample and evidence material. Prefer material tied to a named version over random
 snippets found online, which may describe syntax Zepa never had. If a sample uses a feature
 these lessons never taught, treat it as unverified until the docs confirm it.
@@ -92,7 +92,7 @@ BO
 
 ## I Have an Intel Mac. Can I Use Zepa?
 
-Not with a v2.14.0 binary yet — and that is true for Apple Silicon Macs too, not only Intel. The published v2.14.0 binaries cover Linux+Windows only; the macOS binary is pending. Your options are to build from source (Lesson 1, route B), use another machine or a Linux/Windows
+Not with a v2.15.0 binary yet — and that is true for Apple Silicon Macs too, not only Intel. The published v2.15.0 binaries cover Linux+Windows only; the macOS binary is pending. Your options are to build from source (Lesson 1, route B), use another machine or a Linux/Windows
 environment, or wait and watch future releases. This gap is stated plainly so you do not waste
 an evening discovering it.
 
@@ -128,7 +128,7 @@ better judge of every future release announcement.
 
 - **Reading "B4" as "finished".** B4 status is partial (Linux+Windows only; macOS pending) and scope-limited to the acceptance
   contract that was tested.
-- **Downloading the wrong binary.** There is no macOS binary in v2.14.0 at all yet (Intel or Apple Silicon); macOS is pending.
+- **Downloading the wrong binary.** There is no macOS binary in v2.15.0 at all yet (Intel or Apple Silicon); macOS is pending.
 - **Assuming `http_serve` is in v2.14.** It is on master for v2.15, not in v2.14; HTTP today is a router contract plus a host adapter (registry `web` package 0.2.0, 79 packages, signing pending).
 - **Trusting random snippets.** Prefer version-tied docs and hand-traced lesson examples over
   unverified code online.
@@ -147,9 +147,9 @@ better judge of every future release announcement.
 
 ## Summary
 
-Zepa v2.14.0 is B4 partial (Linux+Windows only; macOS pending) within a limited scope, shipped as a Rust
+Zepa v2.15.0 is B4 partial (Linux+Windows only; macOS pending) within a limited scope, shipped as a Rust
 reference CLI (`self_hosted=false`) with partial parser, type inference, and typed IR. You do
-not need Rust to use the published Linux+Windows binaries — but there is no macOS binary in v2.14.0 yet. `http_serve` is on master for v2.15, not in v2.14 (registry `web` 0.2.0 among 79 packages, signing pending), SQL
+not need Rust to use the published Linux+Windows binaries — but there is no macOS binary in v2.15.0 yet. `http_serve` is on master for v2.15, not in v2.14 (registry `web` 0.2.0 among 79 packages, signing pending), SQL
 execution from Zepa is not proven, and the stdlib counts differ for a stated reason. Honest
 limits, clearly labelled, are a feature.
 

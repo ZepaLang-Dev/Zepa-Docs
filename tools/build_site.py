@@ -13,14 +13,14 @@ SITE = ROOT / "site" / "web"  # Zepa Web docs live under /web/; site/en|mm are l
 PAGES = [
 ("quick-start","Get started","စတင်ရန်","Quick start","အမြန်စတင်ရန်","""
 <p class="lead">From zero to a working blog dispatch in three steps. Zepa Web is Shape / Action / Screen — declare data once, expose surfaces explicitly.</p>
-<div class="step"><div class="num">1</div><div><strong>Install Zepa</strong> — download the v2.14.0 release for your platform, put <code>zepa</code> on your PATH, and verify:</div></div>
+<div class="step"><div class="num">1</div><div><strong>Install Zepa</strong> — download the v2.15.0 release for your platform, put <code>zepa</code> on your PATH, and verify:</div></div>
 <pre>zepa --version
 # zepa 2.14.0 (native)</pre>
 <div class="step"><div class="num">2</div><div><strong>Add the web package</strong> from the official registry:</div></div>
 <pre>zepa add web
 zepa info web</pre>
 <div class="step"><div class="num">3</div><div><strong>Run the blog starter</strong> from the <a href="https://github.com/ZepaLang-Dev/zepa-web">framework repo</a>. The dispatch demo answers <code>GET /</code> with 200 and serves API JSON through the test client — no server needed to learn the flow.</div></div>
-<div class="callout warn"><strong>Honest status:</strong> the <code>http_serve</code> builtin is on master for v2.15 and is not in v2.14, so on v2.14 you run dispatch + test client, not a live HTTP server. Web 0.2.0 is live (registry 79). Everything on these pages is marked where it depends on that builtin.</div>
+<div class="callout warn"><strong>Honest status:</strong> the <code>http_serve</code> builtin is on master for v2.15 and is not in v2.14, so on v2.14 you run dispatch + test client, not a live HTTP server. Web 0.3.0 is live (registry 79). Everything on these pages is marked where it depends on that builtin.</div>
 <h2>What you will learn</h2><ul>
 <li><a href="core-idea.html">Core idea</a> — one declaration, explicit surfaces, per-field control</li>
 <li><a href="shape.html">Shape</a>, <a href="action.html">Action</a>, <a href="screen.html">Screen</a> — the three building blocks</li>
@@ -28,7 +28,7 @@ zepa info web</pre>
 <li><a href="frontend.html">React / Vue / Vite</a> — SPA frontend on a Zepa backend</li></ul>
 ""","""
 <p class="lead">သုညကနေ blog dispatch အလုပ်လုပ်တဲ့အထိ အဆင့် ၃ ဆင့်ပဲ။ Zepa Web က Shape / Action / Screen — data ကို တစ်ခါပဲ ကြေညာ၊ surface တွေကို အတိအလင်း ဖွင့်ပြ။</p>
-<div class="step"><div class="num">1</div><div><strong>Zepa install လုပ်ပါ</strong> — v2.14.0 release ကို download လုပ်၊ <code>zepa</code> ကို PATH ထဲထည့်၊ စစ်ပါ:</div></div>
+<div class="step"><div class="num">1</div><div><strong>Zepa install လုပ်ပါ</strong> — v2.15.0 release ကို download လုပ်၊ <code>zepa</code> ကို PATH ထဲထည့်၊ စစ်ပါ:</div></div>
 <pre>zepa --version
 # zepa 2.14.0 (native)</pre>
 <div class="step"><div class="num">2</div><div><strong>Web package ထည့်ပါ</strong> official registry ကနေ:</div></div>
@@ -45,7 +45,7 @@ zepa info web</pre>
 ("install","Get started","စတင်ရန်","Install","Install လုပ်ရန်","""
 <p class="lead">Zepa Web ships as the official <code>web</code> package in the Zepa registry, and as its own framework repo.</p>
 <h2>Registry package</h2>
-<pre>zepa add web        # registry web 0.2.0 (live; registry 79)
+<pre>zepa add web        # registry web 0.3.0 (live; registry 79)
 zepa search web     # find packages
 zepa info web       # version, checksum, permissions</pre>
 <p>Packages are checksum-verified from the <a href="https://zepalang-dev.github.io/zepa-packages/index.json">official registry (79 packages)</a>. Index signing is pending — verification is checksum-only for now, and the CLI says so instead of pretending otherwise.</p>
@@ -53,14 +53,14 @@ zepa info web       # version, checksum, permissions</pre>
 <p>The framework source, starter, tests and design docs live at <a href="https://github.com/ZepaLang-Dev/zepa-web">ZepaLang-Dev/zepa-web</a> (MIT). The repo tag is the source of truth; the registry package is published from the repo by script, so the two never drift by hand-copying.</p>
 <h2>Versions</h2>
 <table><tr><th>Thing</th><th>Version</th><th>State</th></tr>
-<tr><td>Zepa language</td><td>v2.14.0</td><td>Released, Linux/Windows/macOS assets</td></tr>
+<tr><td>Zepa language</td><td>v2.15.0</td><td>Released, Linux/Windows/macOS assets</td></tr>
 <tr><td>Registry <code>web</code> package</td><td>0.2.0</td><td>Live (registry 79)</td></tr>
 <tr><td>Design</td><td>v2.3 freeze</td><td>No new surfaces until http_serve (on master for v2.15, not in v2.14) + argon2id + blog MVP</td></tr></table>
 <div class="callout">Scaffold pins only live versions. Generated projects pin <code>web = "0.3.0"</code> (registry 79).</div>
 ""","""
 <p class="lead">Zepa Web က official <code>web</code> package အဖြစ် registry မှာရော၊ သီးသန့် framework repo အဖြစ်ပါ ရှိတယ်။</p>
 <h2>Registry package</h2>
-<pre>zepa add web        # registry web 0.2.0 (live; registry 79)
+<pre>zepa add web        # registry web 0.3.0 (live; registry 79)
 zepa search web     # package ရှာ
 zepa info web       # version, checksum, permission</pre>
 <p>Package တွေကို <a href="https://zepalang-dev.github.io/zepa-packages/index.json">official registry (79 packages)</a> ကနေ checksum စစ်ပြီး ယူတယ်။ Index signing ကျန်သေးလို့ checksum-only ပဲ — CLI က အဲဒါကို ဖုံးမထားဘဲ အတိအလင်း ပြောတယ်။</p>
@@ -68,7 +68,7 @@ zepa info web       # version, checksum, permission</pre>
 <p>Framework source, starter, test, design doc တွေက <a href="https://github.com/ZepaLang-Dev/zepa-web">ZepaLang-Dev/zepa-web</a> (MIT) မှာ။ Repo tag က source of truth၊ registry package ကို script နဲ့ repo ကနေ publish လုပ်လို့ လက်နဲ့ copy လုပ်ပြီး ကွဲလွဲတာ မရှိဘူး။</p>
 <h2>Version တွေ</h2>
 <table><tr><th>အရာ</th><th>Version</th><th>အခြေအနေ</th></tr>
-<tr><td>Zepa language</td><td>v2.14.0</td><td>Released၊ Linux/Windows/macOS asset</td></tr>
+<tr><td>Zepa language</td><td>v2.15.0</td><td>Released၊ Linux/Windows/macOS asset</td></tr>
 <tr><td>Registry <code>web</code> package</td><td>0.2.0</td><td>Live (registry 79)</td></tr>
 <tr><td>Design</td><td>v2.3 freeze</td><td>http_serve + argon2id + blog MVP မပြီးမချင်း surface အသစ် မထည့်</td></tr></table>
 <div class="callout">Scaffold က live version ပဲ pin လုပ်တယ်။ project တွေက <code>web = "0.3.0"</code> pin ထားတယ် (registry 79)။</div>

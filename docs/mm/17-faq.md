@@ -29,7 +29,7 @@ Zepa ကို စသင်တဲ့သူတွေ မေးလေ့ရှိ�
 
 ## မေးခွန်း ၁ — လက်ရှိ version က ဘာလဲ၊ ဘယ်လောက် ရင့်ကျက်ပြီလဲ
 
-လက်ရှိ version က **v2.14.0** ဖြစ်ပါတယ်။ B4 partial (Linux+Windows only; macOS pending)
+လက်ရှိ version က **v2.15.0** ဖြစ်ပါတယ်။ B4 partial (Linux+Windows only; macOS pending)
 ဖြစ်ပြီး scope-limited ဖြစ်ပါတယ် — ဆိုလိုတာက
 သတ်မှတ်ထားတဲ့ acceptance contract နယ်ပယ်အတွင်းသာ အတည်ပြုထားတာ ဖြစ်ပြီး
 language တစ်ခုလုံး ပြီးပြည့်စုံပြီလို့ မဆိုလိုပါဘူး။
@@ -46,7 +46,7 @@ parser, type inference နဲ့ typed IR တို့ကလည်း partial �
 
 ## မေးခွန်း ၃ — ဘယ် platform တွေအတွက် binary ရလဲ
 
-v2.14.0 binary က Linux+Windows only publish လုပ်ထားပါတယ် (per-archive SHA-256 checksum ပါ၊ macOS pending၊ release signature/manifest မဆိုထားပါ)။
+v2.15.0 binary က Linux+Windows only publish လုပ်ထားပါတယ် (per-archive SHA-256 checksum ပါ၊ macOS pending၊ release signature/manifest မဆိုထားပါ)။
 
 | Platform | Architecture | ရနိုင်မှု |
 | --- | --- | --- |
@@ -79,7 +79,7 @@ true
 
 ## မေးခွန်း ၅ — HTTP server ဖွင့်လို့ ရပြီလား
 
-v2.14.0 binary နဲ့ မရသေးပါဘူး။ `http_serve` က master မှာ v2.15 အတွက် ရှိပြီး v2.14 မှာ မပါပါ (registry `web` package 0.2.0၊ package 79 ခု၊ signing ကျန်သေး)။ HTTP router contract နဲ့ host adapter ရှိပေမယ့်
+v2.15.0 binary နဲ့ မရသေးပါဘူး။ `http_serve` က master မှာ v2.15 အတွက် ရှိပြီး v2.14 မှာ မပါပါ (registry `web` package 0.2.0၊ package 79 ခု၊ signing ကျန်သေး)။ HTTP router contract နဲ့ host adapter ရှိပေမယ့်
 real socket မရှိသေးလို့ port ဖွင့်ပြီး browser ကနေ ခေါ်လို့ မရသေးပါ။
 handler logic ကိုတော့ function အဖြစ် ရေးပြီး စမ်းသပ်ထားနိုင်ပါတယ်။
 အသေးစိတ်ကို [သင်ခန်းစာ 15](15-http-json-sqlite.md) မှာ ကြည့်ပါ။
@@ -142,7 +142,7 @@ Hello, Smith
 
 ## အကျဉ်းချုပ်
 
-- v2.14.0 က B4 partial (Linux+Windows only; macOS pending) ဖြစ်ပါတယ်။
+- v2.15.0 က B4 partial (Linux+Windows only; macOS pending) ဖြစ်ပါတယ်။
 - shipped CLI က Rust reference ဖြစ်ပြီး `self_hosted=false` ပါ။
 - binary က Linux+Windows only ရပြီး macOS pending ပါ (Intel/Apple Silicon နှစ်ခုလုံး မပါသေး)။
 - stdlib catalog 68 နဲ့ docs 71 ကွာဟနေပြီး function 3 ခု pending ပါ။

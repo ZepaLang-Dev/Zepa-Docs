@@ -9,7 +9,7 @@ much is currently proven, versus planned, partial, or merely prepared.
 | Term | Meaning |
 |---|---|
 | Acceptance contract | Behaviours a release must demonstrate |
-| B4 partial | v2.14.0 status: Linux+Windows only, macOS pending — within its scope, not beyond it |
+| B4 partial | v2.15.0 status: Linux+Windows only, macOS pending — within its scope, not beyond it |
 | Parser | Turns source text into a structured program |
 | Type checking | Rejects kind mismatches before running |
 | Typed IR | Typed intermediate representation before execution |
@@ -28,7 +28,7 @@ much is currently proven, versus planned, partial, or merely prepared.
 - **Builtins 31/31.** All 31 measured builtins behaved as specified.
 - **Lowering 1,263.** The lowering gate covers 1,263 fixtures/cases.
 - **Genuine seed evidence in the measured set (Linux, Windows, and macOS)** — produced by
-  Zepa itself, not relabelled reference output. (That earlier seed evidence does not make the v2.14.0 macOS binary available; it is still pending.)
+  Zepa itself, not relabelled reference output. (That earlier seed evidence does not make the v2.15.0 macOS binary available; it is still pending.)
 
 The surface taught in lessons 1–12 is the surface that was measured.
 
@@ -40,7 +40,7 @@ The surface taught in lessons 1–12 is the surface that was measured.
   hit limits (lesson 5).
 - **The shipped CLI is the Rust reference** (`self_hosted=false`). Zepa
   building itself is a goal, not a current fact.
-- **Native binaries are published for Linux+Windows only** in v2.14.0 (per-archive SHA-256 checksums; macOS pending, no release signatures/manifest claimed). Build from source if your platform has no asset.
+- **Native binaries are published for Linux+Windows only** in v2.15.0 (per-archive SHA-256 checksums; macOS pending, no release signatures/manifest claimed). Build from source if your platform has no asset.
 - **`zepa check --json` schema v1 is prepared**, not claimed as a shipped,
   stable interface. Tooling should not depend on its exact shape yet.
 - **Package and CLI gaps remain** (lessons 11–12): validation-only `zepa build` with
@@ -94,7 +94,7 @@ than any badge.
   acceptance-contract scope. Partial areas above remain partial.
 - **Calling Zepa self-hosted:** `self_hosted=false`; the shipped CLI is the
   Rust reference.
-- **Assuming a native asset exists for your platform:** v2.14.0 binaries are Linux+Windows only and macOS is pending — build from source when needed.
+- **Assuming a native asset exists for your platform:** v2.15.0 binaries are Linux+Windows only and macOS is pending — build from source when needed.
 - **Building tooling on `check --json`:** schema v1 is prepared, not a
   shipped stable contract.
 - **Quoting the numbers without scope:** "66/66" means the measured VM set,
@@ -113,20 +113,20 @@ than any badge.
 
 ## 13.7 Summary
 
-- v2.14.0 is B4 partial (Linux+Windows only; macOS pending) within its acceptance-contract scope; the measured set is VM 66/66,
+- v2.15.0 is B4 partial (Linux+Windows only; macOS pending) within its acceptance-contract scope; the measured set is VM 66/66,
   builtins 31/31, lowering 1,263, with genuine seed evidence in that measured set.
 - Parser, type checking, and typed IR are partial; the shipped CLI is the
-  Rust reference (`self_hosted=false`); v2.14.0 binaries are Linux+Windows only (macOS pending); `check --json` schema v1 is prepared, not shipped-stable.
+  Rust reference (`self_hosted=false`); v2.15.0 binaries are Linux+Windows only (macOS pending); `check --json` schema v1 is prepared, not shipped-stable.
 - Trust is a scope plus evidence. Keep both attached to every claim.
 
 ← Previous: [12. CLI](12-cli.md) · Next: back to [1. Install](01-install.md) →
 
 ---
 
-> **Honesty footer — Zepa v2.14.0.** B4 partial (Linux+Windows only; macOS pending) within its
+> **Honesty footer — Zepa v2.15.0.** B4 partial (Linux+Windows only; macOS pending) within its
 > acceptance-contract scope only; parser, type checking, and typed IR are
 > still partial. The shipped CLI is the Rust reference implementation
-> (`self_hosted=false`), and v2.14.0 Linux+Windows binaries are published with
+> (`self_hosted=false`), and v2.15.0 Linux+Windows binaries are published with
 > per-archive SHA-256 checksums; macOS is pending. A
 > `zepa check --json` schema v1 is prepared; do not treat it as a shipped,
 > stable interface yet.

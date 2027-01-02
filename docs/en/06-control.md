@@ -223,7 +223,7 @@ Hint: loop over `range(10)` and add 1.
 
 [← Previous: 5. Types](05-types.md) · [Next: 7. Modules →](07-modules.md)
 
-> **Honesty note:** Zepa v2.14.0 is B4 partial (Linux+Windows only; macOS pending) within its
+> **Honesty note:** Zepa v2.15.0 is B4 partial (Linux+Windows only; macOS pending) within its
 > acceptance-contract scope; the parser, type inference, and typed IR are
 > still partial, and the shipped CLI is the Rust reference
 > (`self_hosted=false`). `elif` shipped in v2.13.0

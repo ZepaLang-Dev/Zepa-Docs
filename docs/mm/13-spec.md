@@ -11,7 +11,7 @@
 | ဝေါဟာရ | အဓိပ္ပာယ် |
 |---|---|
 | Acceptance contract | Release တစ်ခုက ပြသရမည့် အပြုအမူများ |
-| B4 partial | v2.14.0 အခြေအနေ: Linux+Windows only, macOS pending — scope အတွင်းသာ |
+| B4 partial | v2.15.0 အခြေအနေ: Linux+Windows only, macOS pending — scope အတွင်းသာ |
 | Parser | Source text ကို structured program အဖြစ် ပြောင်းသည် |
 | Type checking | မ run မီ kind မကိုက်ညီမှုများကို ပယ်ချသည် |
 | Typed IR | Execution မတိုင်မီ typed intermediate representation |
@@ -30,7 +30,7 @@
 - **Builtins 31/31။** တိုင်းတာသော builtin 31 ခုလုံး spec အတိုင်း အလုပ်လုပ်သည်။
 - **Lowering 1,263။** Lowering gate သည် fixture/case 1,263 ခု ပါဝင်သည်။
 - **တိုင်းတာထားသော set တွင် genuine seed evidence (Linux၊ Windows၊ macOS)** — Zepa ကိုယ်တိုင်
-  ထုတ်လုပ်ထားပြီး reference output ကို အမည်ပြောင်းထားခြင်း မဟုတ်ပါ။ (အရင် seed evidence ရှိခြင်းက v2.14.0 macOS binary ရပြီဟု မဆိုလိုပါ၊ pending ဖြစ်ဆဲပါ။)
+  ထုတ်လုပ်ထားပြီး reference output ကို အမည်ပြောင်းထားခြင်း မဟုတ်ပါ။ (အရင် seed evidence ရှိခြင်းက v2.15.0 macOS binary ရပြီဟု မဆိုလိုပါ၊ pending ဖြစ်ဆဲပါ။)
 
 သင်ခန်းစာ 1–12 တွင် သင်ပေးထားသော surface သည် တိုင်းတာထားသော surface
 ဖြစ်သည်။
@@ -43,7 +43,7 @@
 - **Shipped CLI သည် Rust reference ဖြစ်သည်** (`self_hosted=false`)။ Zepa
   ကိုယ်တိုင် အကုန်တည်ဆောက်ခြင်းသည် ရည်မှန်းချက်ဖြစ်ပြီး လက်ရှိအမှန်တရား
   မဟုတ်သေးပါ။
-- **v2.14.0 native binary က Linux+Windows only ပါ** (per-archive SHA-256 checksum ပါ၊ macOS pending၊ release signature/manifest မဆိုထားပါ)။ Asset မရလျှင်
+- **v2.15.0 native binary က Linux+Windows only ပါ** (per-archive SHA-256 checksum ပါ၊ macOS pending၊ release signature/manifest မဆိုထားပါ)။ Asset မရလျှင်
   source မှ build ပါ။
 - **`zepa check --json` schema v1 ကို ပြင်ဆင်ထားပြီး (prepared)** ဖြစ်သော်လည်း
   shipped stable interface ဟု မဆိုပါ။ ၎င်း၏ ပုံစံအတိအကျကို မှီခိုသော tooling
@@ -116,10 +116,10 @@ spec smoke test passed
 
 ## 13.7 အကျဉ်းချုပ်
 
-- v2.14.0 သည် acceptance-contract scope အတွင်း B4 partial (Linux+Windows only; macOS pending) ဖြစ်သည်၊
+- v2.15.0 သည် acceptance-contract scope အတွင်း B4 partial (Linux+Windows only; macOS pending) ဖြစ်သည်၊
   တိုင်းတာထားသော set က VM 66/66၊ builtins 31/31၊ lowering 1,263 နှင့် genuine seed evidence ပါ။
 - Parser၊ type checking၊ typed IR partial၊ shipped CLI သည် Rust reference
-  (`self_hosted=false`)၊ v2.14.0 binary က Linux+Windows only (macOS pending)၊
+  (`self_hosted=false`)၊ v2.15.0 binary က Linux+Windows only (macOS pending)၊
   `check --json` schema v1 prepared သာ။
 - ယုံကြည်မှုဆိုသည်မှာ scope + evidence ဖြစ်သည်။ ဆိုထားချက်တိုင်းတွင်
   နှစ်ခုလုံး တွဲထားပါ။
@@ -128,7 +128,7 @@ spec smoke test passed
 
 ---
 
-> **ရိုးသားမှု footer — Zepa v2.14.0.** B4 partial (Linux+Windows only; macOS pending) သည် acceptance-contract
+> **ရိုးသားမှု footer — Zepa v2.15.0.** B4 partial (Linux+Windows only; macOS pending) သည် acceptance-contract
 > scope အတွင်းသာ ဖြစ်သည်။ Parser၊ type checking နှင့် typed IR တို့ partial
 > ဖြစ်နေဆဲ။ Shipped CLI သည် Rust reference implementation
 > (`self_hosted=false`) ဖြစ်ပြီး native binary release assets များ verification

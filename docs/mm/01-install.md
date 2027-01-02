@@ -32,7 +32,7 @@ source ကနေ build တဲ့အခါပဲ (route B)။
 ## 1.2 Route A — release binary download (အကြံပြုထား)
 
 1. Releases page ဖွင့်ပါ — <https://github.com/hidecard/zepa/releases>
-2. Latest release **v2.14.0** ဖွင့်ပါ။
+2. Latest release **v2.15.0** ဖွင့်ပါ။
 3. Platform အလိုက် archive download ပါ —
    - Linux x86_64
    - Windows x86_64
@@ -43,7 +43,7 @@ source ကနေ build တဲ့အခါပဲ (route B)။
    - Windows: `C:\zepa\` လို folder၊ user `Path` ထဲ ထည့်ပါ။
 6. Terminal **အသစ်** ဖွင့်ပြီး စစ်ပါ (1.4)။
 
-> **Honest status:** v2.14.0 က Latest ဖြစ်ပြီး Linux+Windows binary တွေ
+> **Honest status:** v2.15.0 က Latest ဖြစ်ပြီး Linux+Windows binary တွေ
 > publish ထားပါတယ် (per-archive SHA-256 checksum ပါ၊ macOS binary မရှိသေးပါ —
 > macOS pending ဖြစ်ပြီး release signature/manifest မဆိုထားပါ)။
 > ကိုယ့် platform asset မရှိသေးရင် တခြားနေရာက binary မယူပါနဲ့ — route B
@@ -142,7 +142,7 @@ Settings → Privacy & Security မှာ ခွင့်ပြုပါ သိ�
 (`ls`/`dir`)၊ extension `.zp` မှန်လား စစ်ပါ။
 
 **Version က စာအုပ်ထက် ဟောင်းနေတယ်။**
-ဒီစာအုပ်က v2.14.0 အတွက်ပါ။ အဟောင်းမှာ diagnostic/builtin အသစ်
+ဒီစာအုပ်က v2.15.0 အတွက်ပါ။ အဟောင်းမှာ diagnostic/builtin အသစ်
 မပါနိုင်ဘူး။ ပြန် download/build ပြီး `zepa --version` ပြန်စစ်ပါ။
 
 ## 1.7 လေ့ကျင့်ခန်း

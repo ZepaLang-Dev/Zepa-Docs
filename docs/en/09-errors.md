@@ -184,7 +184,7 @@ Assert the title equals `"write docs"` before printing.
 
 > **Since v2.13.0:** `try` also catches runtime/builtin errors (for example `from_json` on bad input, division by zero) and binds the message to `err`; resource-limit errors still propagate. In v2.12.0 and earlier only `raise` was caught.
 
-> **Honesty note:** Zepa v2.14.0 is B4 partial (Linux+Windows only; macOS pending) within its
+> **Honesty note:** Zepa v2.15.0 is B4 partial (Linux+Windows only; macOS pending) within its
 > acceptance-contract scope; the parser, type inference, typed IR, and
 > diagnostics are still partial, and the shipped CLI is the Rust reference
 > (`self_hosted=false`). Error message formatting may vary by build —
